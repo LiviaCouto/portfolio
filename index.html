@@ -224,6 +224,24 @@ nav{
   margin-top:0;padding-top:14px;
 }
 
+/* carrossel contínuo (marquee) dos cases */
+#cases-marquee{margin-top:0}
+.section-gray .cases-header{margin-bottom:0}
+.cases-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%)}
+.cases-marquee::-webkit-scrollbar{display:none}
+.cases-marquee:focus-visible{outline:3px solid #FDDE3F;outline-offset:-3px}
+.marquee-track{display:flex;gap:24px;width:max-content;padding:0 24px;align-items:stretch}
+.marquee-track .case-card-link{flex:0 0 340px;width:340px}
+.marquee-ctl{display:flex;justify-content:center;padding:6px 24px 72px}
+.marquee-btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600;color:#003A79;background:#fff;border:1px solid #003A79;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.marquee-btn:hover{background:#003A79;color:#fff}
+.marquee-btn:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.marquee-btn .ic-play{display:none}
+.marquee-btn[aria-pressed="true"] .ic-play{display:block}
+.marquee-btn[aria-pressed="true"] .ic-pause{display:none}
+@media(max-width:600px){.marquee-track .case-card-link{flex-basis:284px;width:284px}.marquee-track{gap:16px}.marquee-ctl{padding-bottom:56px}}
+@media(prefers-reduced-motion:reduce){.cases-marquee{scrollbar-width:thin;-webkit-mask-image:none;mask-image:none}.cases-marquee::-webkit-scrollbar{display:block;height:8px}.marquee-ctl{display:none}}
+
 /* ── QUOTE ── */
 .quote-box{
   background:#EEF0F6;border-radius:16px;padding:40px;
@@ -413,12 +431,15 @@ footer{
 
 <!-- CASES — fundo cinza -->
 <section class="section-gray">
-  <div class="section-inner reveal">
+  <div class="section-inner reveal" style="padding-bottom:8px">
     <div class="cases-header">
       <h2>Alguns trabalhos</h2>
       <a href="portfolio.html" class="cases-link">Ver portfólio completo →</a>
     </div>
-    <div class="cases-grid">
+  </div>
+  <div class="cases-marquee" id="cases-marquee" role="region" aria-label="Alguns trabalhos, em carrossel contínuo" tabindex="0">
+    <div class="marquee-track" id="marquee-track">
+
 
 
       <a class="case-card-link" href="portfolio.html#case-solar" aria-label="Ver o case Solar Coca-Cola no portfólio"><div class="case-card">
@@ -523,12 +544,10 @@ footer{
         </div>
         <p class="case-result">Plataforma de engajamento corporativo com feed, gamificação e loja de recompensas, em white label para várias empresas.</p>
       </div></a>
-
-      
-
     </div>
-
-
+  </div>
+  <div class="marquee-ctl">
+    <button type="button" class="marquee-btn" id="marquee-btn" aria-pressed="false" aria-label="Pausar o carrossel"><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="marquee-btn-label">Pausar</span></button>
   </div>
 </section>
 
@@ -604,6 +623,44 @@ de construir a <span>solução.</span></p>
   } else {
     els.forEach(function(el){el.classList.add('in-view');});
   }
+})();
+</script>
+<script>
+(function(){
+var box=document.getElementById('cases-marquee'),track=document.getElementById('marquee-track'),btn=document.getElementById('marquee-btn');
+if(!box||!track)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var orig=Array.prototype.slice.call(track.children);
+if(reduce)return; /* sem movimento: rolagem manual */
+orig.forEach(function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');track.appendChild(c)});
+var pos=0,last=0,visible=false,hover=false,focus=false,touch=false,userPaused=false,raf=null,resumeT=null,SPEED=38;
+function half(){return track.scrollWidth/2}
+function playing(){return visible&&!hover&&!focus&&!touch&&!userPaused&&!document.hidden}
+function tick(t){
+  if(!last)last=t;var dt=Math.min(t-last,64);last=t;
+  if(playing()){pos+=SPEED*dt/1000;var h=half();if(pos>=h)pos-=h;box.scrollLeft=pos}
+  else{pos=box.scrollLeft}
+  raf=requestAnimationFrame(tick)
+}
+function start(){if(!raf){last=0;pos=box.scrollLeft;raf=requestAnimationFrame(tick)}}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible)start();else stop()})},{threshold:.25}).observe(box)
+}else{visible=true;start()}
+box.addEventListener('mouseenter',function(){hover=true});
+box.addEventListener('mouseleave',function(){hover=false});
+box.addEventListener('focusin',function(){focus=true});
+box.addEventListener('focusout',function(){focus=false});
+function touchOn(){touch=true;clearTimeout(resumeT)}
+function touchOff(){clearTimeout(resumeT);resumeT=setTimeout(function(){touch=false},2500)}
+box.addEventListener('touchstart',touchOn,{passive:true});
+box.addEventListener('touchend',touchOff,{passive:true});
+box.addEventListener('touchcancel',touchOff,{passive:true});
+box.addEventListener('wheel',function(){touchOn();touchOff()},{passive:true});
+/* loop manual: se o usuário arrastar além do fim da primeira metade, volta ao começo */
+box.addEventListener('scroll',function(){var h=half();if(box.scrollLeft>=h){box.scrollLeft-=h;pos=box.scrollLeft}else if(box.scrollLeft<=0&&touch){box.scrollLeft=h-1;pos=box.scrollLeft}},{passive:true});
+if(btn){btn.addEventListener('click',function(){userPaused=!userPaused;btn.setAttribute('aria-pressed',userPaused?'true':'false');btn.setAttribute('aria-label',userPaused?'Retomar o carrossel':'Pausar o carrossel');btn.querySelector('.marquee-btn-label').textContent=userPaused?'Continuar':'Pausar'})}
+document.addEventListener('visibilitychange',function(){last=0});
 })();
 </script>
 <style id="to-top-css">
