@@ -567,7 +567,6 @@ nav .nav-brand-dot{display:none!important}
     <a href="index.html" >Home</a>
     <a href="sobre.html" class="active">Sobre</a>
     <a href="portfolio.html">Portfólio</a>
-    <a href="https://wa.me/5581986973828?text=Ol%C3%A1%2C%20L%C3%ADvia!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="nav-cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.6-1.6l.8-1-1-2z"/></svg>Vamos conversar</a>
   </div>
 </nav>
 
@@ -599,7 +598,7 @@ nav .nav-brand-dot{display:none!important}
     <div class="rec-cards-stack" id="rec-track" tabindex="0">
       <article class="rec-card" id="rec-jf">
         <div class="rec-body">
-          <p class="rec-text rec-excerpt" id="rec-jf-excerpt">Recomendo a Lívia sem ressalvas e com louvor! [...] manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças.</p>
+          <p class="rec-text rec-excerpt" id="rec-jf-excerpt">Recomendo a Lívia sem ressalvas e com louvor! [...] manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças. A "entrega de valor" acontecia de forma consistente, o que nos permitiu avançar em passos largos.</p>
           <p class="rec-text rec-full" id="rec-jf-full" hidden>Recomendo a Lívia sem ressalvas e com louvor! Tive a felicidade de trabalhar com ela por alguns anos e o que, a princípio, era a promessa de uma profissional em transição de carreira logo se confirmou. Como PM, atuou em um contexto que exigia entendimento de cenário, escuta ativa e, principalmente, tomada de decisões baseada em dados para demonstrarmos valor. Tudo isso foi feito com maestria: manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças. A "entrega de valor" acontecia de forma consistente, o que nos permitiu avançar em passos largos. Além da capacidade analítica, a Lívia sempre se destacou pela forma como comunicava as decisões, prioridades e aprendizados com diferentes times. Sua habilidade de traduzir informações complexas em mensagens claras contribuiu para o alinhamento e para a disseminação de uma cultura orientada por dados. Tenho certeza de que continuará gerando impacto positivo por onde passar.</p>
         </div>
         <div class="rec-footer">
@@ -854,6 +853,7 @@ nav .nav-brand-dot{display:none!important}
       var card=btn.closest('.rec-card'),open=btn.getAttribute('aria-expanded')==='true';
       if(!open){document.querySelectorAll('.rec-card.is-open').forEach(function(c){if(c!==card)setOpen(c,false)})}
       setOpen(card,!open);
+      if(open){requestAnimationFrame(function(){var r=card.getBoundingClientRect();if(r.top<90||r.bottom>window.innerHeight){window.scrollBy({top:r.top-100,behavior:'smooth'})}})}
       if(track)track.classList.toggle('has-open',!!track.querySelector('.rec-card.is-open'));
       if(!open&&window.matchMedia('(max-width:900px)').matches)card.scrollIntoView({inline:'start',block:'nearest',behavior:'smooth'});
     });
