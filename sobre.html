@@ -312,6 +312,9 @@ footer{
 .sobre-hero{background:#092C52;color:#fff;padding:72px 40px 84px}
 .sobre-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 @media(max-width:900px){.sobre-hero-inner{grid-template-columns:1fr;gap:32px}}
+.sobre-hero-wrap{max-width:1200px;margin:0 auto;padding:48px 48px 56px}
+@media(max-width:900px){.sobre-hero{padding:56px 24px 64px}.sobre-hero-wrap{padding:0}}
+@media(max-width:600px){.sobre-hero{padding:48px 24px 56px}.sobre-hero .hero-sub{max-width:none}}
 .sobre-hero-photo{border-radius:16px;border:1px solid rgba(255,255,255,.18);overflow:hidden;aspect-ratio:4/5}
 .sobre-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 
@@ -449,7 +452,7 @@ footer{
 
 <!-- HERO -->
 <section class="sobre-hero">
-  <div style="max-width:1200px;margin:0 auto;padding:48px 48px 56px">
+  <div class="sobre-hero-wrap">
     <div style="display:inline-block;background:#FDDE3F;color:#092C52;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:20px">Sobre</div>
     <h1 class="hero-title" style="margin-bottom:10px;font-size:clamp(32px,5vw,52px)">Nem todo produto nasce em um ambiente organizado.</h1>
     <p class="hero-sub" style="max-width:680px;margin-top:0">Ao longo desses anos em Produto e Tecnologia, trabalhei em mais de 10 segmentos, produtos regulados e times que ainda estavam descobrindo como construir juntos.</p>
