@@ -309,20 +309,8 @@ footer{
 </style>
 <style>
 /* ── SOBRE extras ── */
-.sobre-hero{background:#092C52;color:#fff;padding:72px 40px 84px}
-.sobre-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-@media(max-width:900px){.sobre-hero-inner{grid-template-columns:1fr;gap:32px}}
-.sobre-hero-wrap{max-width:1200px;margin:0 auto;padding:48px 48px 56px}
-@media(max-width:900px){.sobre-hero{padding:56px 24px 64px}.sobre-hero-wrap{padding:0}}
-@media(max-width:600px){.sobre-hero{padding:48px 24px 56px}.sobre-hero .hero-sub{max-width:none}}
-.sobre-hero-photo{border-radius:16px;border:1px solid rgba(255,255,255,.18);overflow:hidden;aspect-ratio:4/5}
-.sobre-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 
 /* timeline */
-.timeline{position:relative;padding-left:32px}
-.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#E0E0E0}
-.tl-item{position:relative;margin-bottom:40px}
-.tl-item:last-child{margin-bottom:0}
 .tl-dot{
   position:absolute;left:-32px;top:4px;
   width:16px;height:16px;border-radius:50%;
@@ -336,8 +324,6 @@ footer{
 .tl-desc{font-size:14px;color:#7A7A7A;line-height:1.65}
 
 /* linha do tempo: 2 colunas no desktop, 1 no celular */
-.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-@media(max-width:900px){.tl-grid{grid-template-columns:1fr;gap:0}}
 
 /* recomendações */
 .rec-card{
@@ -435,6 +421,43 @@ footer{
   .cs-stat-value{font-size:28px!important}
 }
 </style>
+<style id="sobre-v2">
+/* hero: mesmas regras do Portfólio */
+.port-hero{background:#092C52;color:#fff;padding:56px 40px 60px}
+.port-hero-inner{max-width:1200px;margin:0 auto}
+.port-hero h1{font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.12;margin:14px 0 12px;max-width:26em}
+.port-hero p{font-size:16px;color:#D6DCEB;line-height:1.65;max-width:42em;margin:0}
+@media(max-width:900px){.port-hero{padding:48px 24px 52px}}
+@media(max-width:600px){.port-hero{padding:40px 24px 44px}.port-hero h1{font-size:26px}.port-hero p{font-size:15px;line-height:1.6;max-width:none}}
+/* recomendações: o card aberto cresce para o lado */
+@media(min-width:901px){
+ .rec-carousel{width:100%}
+ .rec-cards-stack{display:flex;gap:20px;align-items:stretch;width:100%}
+ .rec-cards-stack.has-open{align-items:flex-start}
+ .rec-card{flex:1 1 0;min-width:0;transition:flex-grow .45s ease}
+ .rec-card.is-open{flex-grow:2.4}
+ .rec-card.is-open .rec-full{column-count:2;column-gap:32px}
+}
+@media(prefers-reduced-motion:reduce){.rec-card{transition:none}}
+/* linha do tempo: carrossel horizontal */
+.tl-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 10px}
+.tl-track::-webkit-scrollbar{display:none}
+.tl-track:focus-visible{outline:3px solid #FDDE3F;outline-offset:4px}
+.tl-card{position:relative;flex:0 0 clamp(260px,29%,340px);scroll-snap-align:start;padding-top:34px}
+.tl-card::before{content:'';position:absolute;left:0;right:-24px;top:9px;height:2px;background:#E0E0E0}
+.tl-card:last-child::before{right:0}
+.tl-card .tl-dot{position:absolute;left:0;top:2px;z-index:1}
+.tl-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.tl-btn{width:44px;height:44px;border-radius:50%;border:1px solid #003A79;background:#fff;color:#003A79;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.tl-btn:hover:not(:disabled){background:#003A79;color:#fff}
+.tl-btn:disabled{opacity:.4;cursor:default}
+.tl-btn:focus-visible,.tl-dotnav:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.tl-dots{display:flex;gap:2px}
+.tl-dotnav{width:24px;height:24px;border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tl-dotnav::after{content:'';width:10px;height:10px;border-radius:50%;background:#C8CDD6;transition:background .2s,transform .2s}
+.tl-dotnav[aria-current="true"]::after{background:#003A79;transform:scale(1.2)}
+@media(max-width:600px){.tl-card{flex-basis:82%}}
+</style>
 </head>
 <body>
 
@@ -451,11 +474,11 @@ footer{
 </nav>
 
 <!-- HERO -->
-<section class="sobre-hero">
-  <div class="sobre-hero-wrap">
+<section class="port-hero">
+  <div class="port-hero-inner">
     <div style="display:inline-block;background:#FDDE3F;color:#092C52;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:20px">Sobre</div>
-    <h1 class="hero-title" style="margin-bottom:10px;font-size:clamp(32px,5vw,52px)">Nem todo produto nasce em um ambiente organizado.</h1>
-    <p class="hero-sub" style="max-width:680px;margin-top:0">Ao longo desses anos em Produto e Tecnologia, trabalhei em mais de 10 segmentos, produtos regulados e times que ainda estavam descobrindo como construir juntos.</p>
+    <h1>Nem todo produto nasce em um ambiente organizado.</h1>
+    <p>Ao longo desses anos em Produto e Tecnologia, trabalhei em mais de 10 segmentos, produtos regulados e times que ainda estavam descobrindo como construir juntos.</p>
   </div>
 </section>
 
@@ -548,75 +571,78 @@ footer{
 <section class="section-white">
   <div class="section-inner reveal">
     <div class="eyebrow" style="color:#5E5E5E">Trajetória</div>
-    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:32px;color:#092C52;margin-bottom:40px">Linha do tempo profissional</h2>
-    <div class="tl-grid">
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-dot current"></div>
-          <div class="tl-period">Ago 2026 — atual</div>
-          <div class="tl-role">Product Owner Sênior</div>
-          <div class="tl-company">Solar Coca-Cola · Recife, PE</div>
-          <div class="tl-desc">Atuo no Clube Coca-Cola, programa de fidelidade B2B do Solar Mais. Meu foco é transformar gamificação, missões e reconhecimento em uma proposta de valor percebida pelos pontos de venda.</div>
-        </div>
-              <div class="tl-item">
-          <div class="tl-dot current"></div>
-          <div class="tl-period">Jun 2024 — atual</div>
-          <div class="tl-role">Senior Product Manager</div>
-          <div class="tl-company">Listra Digital · Prestadora de serviços (PJ), sob demanda · Recife, PE</div>
-          <div class="tl-desc">Lidero o Listra Labs, célula de inovação voltada à transformação de hipóteses em MVPs validados em até 2 sprints. Atuo da descoberta à construção de produtos AI-first, combinando discovery enxuto, experimentação e IA. Atuo como prestadora de serviços, sob demanda, em projetos pontuais, dentro do meu horário, na modalidade PJ.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Mai 2024 — Jul 2024</div>
-          <div class="tl-role">Senior Product Owner</div>
-          <div class="tl-company">BSafe Consulting → Confia Trust Tech</div>
-          <div class="tl-desc">Atuei em um produto de validação de identidade com alta volumetria de consultas. Redesenhei a integração com o Registro Civil, aumentando em 40% a continuidade dos dados.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Fev 2023 — Abr 2024</div>
-          <div class="tl-role">Senior Product Manager · Scrum Master</div>
-          <div class="tl-company">Motrix Techknowledge · São Paulo, SP</div>
-          <div class="tl-desc">Em uma EdTech B2B para escolas bilíngues, estruturei a BNCC como um grafo de conhecimento, conectando Produto e Ciência de Dados para apoiar o planejamento pedagógico.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Fev 2023 — Mar 2023</div>
-          <div class="tl-role">Pleno Product Manager · PO</div>
-          <div class="tl-company">RankMyApp · Pulse Solution</div>
-          <div class="tl-desc">Estruturei uma solução de análise de sentimento com ChatGPT API, em 2023, reduzindo em 70% a dependência de freelancers para a operação. Um dos meus primeiros projetos com IA generativa aplicada em escala.</div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Out 2021 — Set 2022</div>
-          <div class="tl-role">Product Owner · Business & Strategy</div>
-          <div class="tl-company">Cadastra · Recife, PE</div>
-          <div class="tl-desc">Agência digital de grande porte. Backlog, cerimônias Scrum e estratégia de resultados para grandes contas nacionais.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Out 2021 — Mar 2023</div>
-          <div class="tl-role">Product Owner — Infraestrutura</div>
-          <div class="tl-company">Neurotech · Recife, PE</div>
-          <div class="tl-desc">Analytics para o mercado financeiro. Infraestrutura crítica via Zabbix, Grafana e AWS. Produto com alta criticidade e zero tolerância a falhas.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">Jul 2019 — Set 2021</div>
-          <div class="tl-role">Analista de Requisitos e Suporte Técnico</div>
-          <div class="tl-company">Leadfy Imob · Recife, PE</div>
-          <div class="tl-desc">ImobTech de automação de leads. Requisitos, BRD, testes funcionais e documentação técnica.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-period">2010 — 2021</div>
-          <div class="tl-role">Professora · Intérprete de Libras</div>
-          <div class="tl-company">Colégio Pentágono · Prefeitura do Recife</div>
-          <div class="tl-desc">Mais de uma década em educação inclusiva — TEA, TDAH, Libras e Robótica. A base que moldou escuta ativa, comunicação clara e empatia como ferramenta de trabalho.</div>
-        </div>
-      </div>
+    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:32px;color:#092C52;margin-bottom:28px">Linha do tempo profissional</h2>
+    <div class="tl-carousel" role="region" aria-roledescription="carrossel" aria-label="Linha do tempo profissional">
+    <div class="tl-track" id="tl-track" tabindex="0">
+      <article class="tl-card">
+        <span class="tl-dot current" aria-hidden="true"></span>
+        <div class="tl-period">Ago 2026 — atual</div>
+        <div class="tl-role">Product Owner Sênior</div>
+        <div class="tl-company">Solar Coca-Cola · Recife, PE</div>
+        <div class="tl-desc">Atuo no Clube Coca-Cola, programa de fidelidade B2B do Solar Mais. Meu foco é transformar gamificação, missões e reconhecimento em uma proposta de valor percebida pelos pontos de venda.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot current" aria-hidden="true"></span>
+        <div class="tl-period">Jun 2024 — atual</div>
+        <div class="tl-role">Senior Product Manager</div>
+        <div class="tl-company">Listra Digital · Prestadora de serviços (PJ), sob demanda · Recife, PE</div>
+        <div class="tl-desc">Lidero o Listra Labs, célula de inovação voltada à transformação de hipóteses em MVPs validados em até 2 sprints. Atuo da descoberta à construção de produtos AI-first, combinando discovery enxuto, experimentação e IA. Atuo como prestadora de serviços, sob demanda, em projetos pontuais, dentro do meu horário, na modalidade PJ.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Mai 2024 — Jul 2024</div>
+        <div class="tl-role">Senior Product Owner</div>
+        <div class="tl-company">BSafe Consulting → Confia Trust Tech</div>
+        <div class="tl-desc">Atuei em um produto de validação de identidade com alta volumetria de consultas. Participei da evolução da integração com o Registro Civil, com aumento de 40% na continuidade dos dados.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Fev 2023 — Abr 2024</div>
+        <div class="tl-role">Senior Product Manager · Scrum Master</div>
+        <div class="tl-company">Motrix Techknowledge · São Paulo, SP</div>
+        <div class="tl-desc">Em uma EdTech B2B para escolas bilíngues, participei da estruturação da BNCC como um grafo de conhecimento, conectando Produto e Ciência de Dados para apoiar o planejamento pedagógico.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Fev 2023 — Mar 2023</div>
+        <div class="tl-role">Pleno Product Manager · PO</div>
+        <div class="tl-company">RankMyApp · Pulse Solution</div>
+        <div class="tl-desc">Participei da construção de uma solução de análise de sentimento com ChatGPT API, em 2023, que reduziu em 70% a dependência de freelancers para a operação. Um dos meus primeiros projetos com IA generativa aplicada em escala.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Out 2021 — Set 2022</div>
+        <div class="tl-role">Product Owner · Business & Strategy</div>
+        <div class="tl-company">Cadastra · Recife, PE</div>
+        <div class="tl-desc">Agência digital de grande porte. Backlog, cerimônias Scrum e estratégia de resultados para grandes contas nacionais.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Out 2021 — Mar 2023</div>
+        <div class="tl-role">Product Owner — Infraestrutura</div>
+        <div class="tl-company">Neurotech · Recife, PE</div>
+        <div class="tl-desc">Analytics para o mercado financeiro. Infraestrutura crítica via Zabbix, Grafana e AWS. Produto com alta criticidade e zero tolerância a falhas.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">Jul 2019 — Set 2021</div>
+        <div class="tl-role">Analista de Requisitos e Suporte Técnico</div>
+        <div class="tl-company">Leadfy Imob · Recife, PE</div>
+        <div class="tl-desc">ImobTech de automação de leads. Requisitos, BRD, testes funcionais e documentação técnica.</div>
+      </article>
+      <article class="tl-card">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-period">2010 — 2021</div>
+        <div class="tl-role">Professora · Intérprete de Libras</div>
+        <div class="tl-company">Colégio Pentágono · Prefeitura do Recife</div>
+        <div class="tl-desc">Mais de uma década em educação inclusiva — TEA, TDAH, Libras e Robótica. A base que moldou escuta ativa, comunicação clara e empatia como ferramenta de trabalho.</div>
+      </article>
+    </div>
+    <div class="tl-nav" aria-label="Navegar pela linha do tempo">
+      <button type="button" class="tl-btn" id="tl-prev" aria-label="Experiência anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="tl-dots" id="tl-dots"></div>
+      <button type="button" class="tl-btn" id="tl-next" aria-label="Próxima experiência"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
     </div>
 
   </div>
@@ -712,20 +738,24 @@ footer{
 
 </script>
 <script>
-document.querySelectorAll('.rec-toggle').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var card=btn.closest('.rec-card');
-    var full=card.querySelector('.rec-full');
-    var exc=card.querySelector('.rec-excerpt');
-    var open=btn.getAttribute('aria-expanded')==='true';
-    full.hidden=open;
-    exc.hidden=!open;
-    btn.setAttribute('aria-expanded',String(!open));
-    btn.querySelector('.rec-toggle-label').textContent=open?btn.dataset.more:btn.dataset.less;
-    var tr=document.getElementById('rec-track');
-    if(tr) tr.classList.toggle('has-open',!!tr.querySelector('.rec-full:not([hidden])'));
+(function(){
+  var track=document.getElementById('rec-track');
+  function setOpen(card,open){
+    var btn=card.querySelector('.rec-toggle'),full=card.querySelector('.rec-full'),exc=card.querySelector('.rec-excerpt');
+    full.hidden=!open;exc.hidden=open;card.classList.toggle('is-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    btn.querySelector('.rec-toggle-label').textContent=open?btn.dataset.less:btn.dataset.more;
+  }
+  document.querySelectorAll('.rec-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.rec-card'),open=btn.getAttribute('aria-expanded')==='true';
+      if(!open){document.querySelectorAll('.rec-card.is-open').forEach(function(c){if(c!==card)setOpen(c,false)})}
+      setOpen(card,!open);
+      if(track)track.classList.toggle('has-open',!!track.querySelector('.rec-card.is-open'));
+      if(!open&&window.matchMedia('(max-width:900px)').matches)card.scrollIntoView({inline:'start',block:'nearest',behavior:'smooth'});
+    });
   });
-});
+})();
 </script>
 <script>
 (function(){
@@ -744,6 +774,21 @@ document.querySelectorAll('.rec-toggle').forEach(function(btn){
   track.addEventListener('scroll',function(){window.requestAnimationFrame(sync)},{passive:true});
   track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
   window.addEventListener('resize',sync); sync();
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('tl-track'); if(!track) return;
+  var cards=track.querySelectorAll('.tl-card'),dots=document.getElementById('tl-dots');
+  var prev=document.getElementById('tl-prev'),next=document.getElementById('tl-next');
+  cards.forEach(function(c,i){var d=document.createElement('button');d.type='button';d.className='tl-dotnav';d.setAttribute('aria-label','Ir para a experiência '+(i+1));dots.appendChild(d);d.addEventListener('click',function(){go(i)})});
+  function cur(){var x=track.scrollLeft,best=0,bd=1e9;cards.forEach(function(c,i){var dd=Math.abs(c.offsetLeft-track.offsetLeft-x);if(dd<bd){bd=dd;best=i}});return best}
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft,behavior:'smooth'})}
+  function sync(){var i=cur(),end=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;if(end)i=cards.length-1;dots.querySelectorAll('.tl-dotnav').forEach(function(d,j){if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});prev.disabled=track.scrollLeft<=4;next.disabled=end}
+  prev.addEventListener('click',function(){go(cur()-1)});next.addEventListener('click',function(){go(cur()+1)});
+  track.addEventListener('scroll',function(){window.requestAnimationFrame(sync)},{passive:true});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+  window.addEventListener('resize',sync);sync();
 })();
 </script>
 </body>

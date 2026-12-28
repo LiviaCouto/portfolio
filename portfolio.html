@@ -1103,22 +1103,25 @@ section[id]{scroll-margin-top:72px}
 </script>
 <noscript><style>.case-more[hidden]{display:block!important}.case-toggle{display:none}</style></noscript>
 <script>
+function setCaseOpen(btn,open){
+  var more=document.getElementById(btn.getAttribute('aria-controls'));if(!more)return;
+  more.hidden=!open;
+  var peek=document.querySelector('[data-peek="'+more.id+'"]');if(peek)peek.hidden=open;
+  btn.setAttribute('aria-expanded',String(open));
+  btn.querySelector('.case-toggle-label').textContent=open?btn.dataset.less:btn.dataset.more;
+}
 document.querySelectorAll('.case-toggle').forEach(function(btn){
   btn.addEventListener('click',function(){
-    var more=document.getElementById(btn.getAttribute('aria-controls'));
     var open=btn.getAttribute('aria-expanded')==='true';
-    more.hidden=open;
-    var peek=document.querySelector('[data-peek="'+more.id+'"]');
-    if(peek) peek.hidden=!open;
-    btn.setAttribute('aria-expanded',String(!open));
-    btn.querySelector('.case-toggle-label').textContent=open?btn.dataset.more:btn.dataset.less;
-    if(open){
-      var host=btn.closest('.subcase-item')||btn.closest('.case-full')||btn.closest('.proj');
-      if(host&&host.getBoundingClientRect().top<0) host.scrollIntoView({block:'start',behavior:'smooth'});
+    var host=btn.closest('.proj')||btn.closest('section[id]');
+    var closedOther=false;
+    if(!open){
+      document.querySelectorAll('.case-toggle[aria-expanded="true"]').forEach(function(b){if(b!==btn){setCaseOpen(b,false);closedOther=true}});
     }
+    setCaseOpen(btn,!open);
+    if(host&&(closedOther||(open&&host.getBoundingClientRect().top<0))){host.scrollIntoView({block:'start',behavior:'smooth'})}
   });
 });
-
 function openCaseFromHash(){
   var id=location.hash.slice(1);if(!id)return;
   var sec=document.getElementById(id);if(!sec)return;
