@@ -27,12 +27,29 @@ try{if(localStorage.getItem('cookie-consent')==='granted'){gtag('consent','updat
 <meta name="twitter:title" content="Portfólio — Lívia do Couto Silva">
 <meta name="twitter:description" content="Cases de produto e IA: Solar Coca-Cola, MM, RankMyApp, BSafe, EPA, Mills, Motrix, Bloomp e produtos próprios.">
 <meta name="twitter:image" content="https://liviacouto.vercel.app/og-image.png">
-<meta name="theme-color" content="#092C52">
+<meta name="theme-color" content="#46583E">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23092C52'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FDDE3F'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23092C52'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2346583E'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F0C9B4'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%2346583E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style id="tokens">
+/* PALETA (sálvia + terracota): troque aqui para mudar o site inteiro */
+:root{
+  --ink:#2E3A29;        /* floresta: títulos e textos fortes */
+  --forest:#2E3A29;     /* fundos escuros: rodapé, avatares, botões escuros */
+  --moss:#46583E;       /* sálvia profunda: hero */
+  --accent:#B4532F;     /* terracota: botões, números, destaques sobre claro */
+  --accent-dark:#7A3822;/* terracota queimado: links e textos pequenos */
+  --telha:#9B4A30;      /* dobra do meio (Manifesto) */
+  --peach:#F0C9B4;      /* pêssego: destaques sobre fundo escuro */
+  --mustard:#F2C14E;    /* mostarda: palavras em destaque no Manifesto */
+  --cream:#F3EFE6;      /* seções cinza, agora creme */
+  --mist:#EEF2E8;      /* névoa de sálvia: caixas de citação */
+}
+/* foco visível sobre fundos escuros */
+.hero a:focus-visible,.port-hero a:focus-visible,footer a:focus-visible,footer button:focus-visible{outline-color:var(--peach)!important}
+</style>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -52,12 +69,12 @@ nav{
 }
 .nav-brand{
   display:flex;align-items:center;gap:10px;
-  font-size:16px;font-weight:700;color:#092C52;
+  font-size:16px;font-weight:700;color:var(--ink);
 }
 .nav-brand-dot{
   width:16px;height:16px;border-radius:50%;
-  background:#FDDE3F;
-  box-shadow:0 0 0 3px #092C52, 0 0 0 5px #FDDE3F;
+  background:var(--accent);
+  box-shadow:0 0 0 3px var(--forest), 0 0 0 5px var(--accent);
   flex-shrink:0;
 }
 .nav-links{display:flex;align-items:center;gap:32px}
@@ -67,13 +84,13 @@ nav{
   padding-bottom:6px;border-bottom:3px solid transparent;
   transition:all .2s;
 }
-.nav-links a:hover{color:#092C52;border-bottom-color:#092C52;opacity:1}
-.nav-links a.nav-cta{display:none;font-size:14px;font-weight:700;color:#092C52;background:#FDDE3F;border:1.5px solid #FDDE3F;border-radius:999px;padding:9px 18px;align-items:center;gap:8px;line-height:1;transition:background .2s,transform .2s}
-.nav-links a.nav-cta:hover{background:#ffe84d;border-color:#ffe84d;color:#092C52;transform:translateY(-1px)}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--ink);opacity:1}
+.nav-links a.nav-cta{display:none;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:9px 18px;align-items:center;gap:8px;line-height:1;transition:background .2s,transform .2s}
+.nav-links a.nav-cta:hover{background:#C65F38;border-color:#C65F38;color:#fff;transform:translateY(-1px)}
 @media(min-width:900px){.nav-links a.nav-cta{display:inline-flex}}
 .nav-links a.active{
-  color:#092C52;font-weight:700;
-  border-bottom-color:#FDDE3F;
+  color:var(--ink);font-weight:700;
+  border-bottom-color:var(--accent);
 }
 @media(max-width:640px){
   nav{padding:0 20px}
@@ -83,7 +100,7 @@ nav{
 
 /* ── HERO ── */
 .hero{
-  background:#092C52;
+  background:var(--moss);
   color:#fff;
   padding:72px 40px 84px;
 }
@@ -100,7 +117,7 @@ nav{
 }
 .hero-eyebrow{
   font-size:13px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:#79D3D6;
+  text-transform:uppercase;color:var(--peach);
   margin-bottom:18px;
 }
 .hero-title{
@@ -112,17 +129,17 @@ nav{
 }
 .hero-sub{
   font-size:18px;line-height:1.65;
-  color:#D6DCEB;max-width:32em;
+  color:#E8EEDF;max-width:32em;
   margin-bottom:32px;
 }
 .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
 .btn-primary{
   font-weight:600;font-size:15px;
   padding:14px 24px;border-radius:10px;
-  background:#FDDE3F;color:#092C52;
+  background:var(--peach);color:var(--forest);
   transition:all .2s;
 }
-.btn-primary:hover{background:#ffe84d;opacity:1;transform:translateY(-1px)}
+.btn-primary:hover{background:#F6D6C6;opacity:1;transform:translateY(-1px)}
 .btn-outline{
   font-weight:600;font-size:15px;
   padding:14px 24px;border-radius:10px;
@@ -138,10 +155,10 @@ nav{
 .stat-num{
   font-family:'DM Serif Display',serif;
   font-size:38px;font-weight:700;
-  color:#FDDE3F;line-height:1;
+  color:var(--peach);line-height:1;
 }
 .stat-label{
-  font-size:13px;color:#8FA6C4;
+  font-size:13px;color:#D3DCC8;
   margin-top:6px;line-height:1.45;
 }
 .hero-photo-col div{
@@ -157,8 +174,8 @@ nav{
 
 /* ── SECTIONS ── */
 .section-white{background:#fff}
-.section-gray{background:#F5F5F5}
-.section-dark{background:#092C52;color:#fff}
+.section-gray{background:var(--cream)}
+.section-dark{background:var(--forest);color:#fff}
 .section-wine{background:#3a1c10;color:#fff}
 
 .section-inner{max-width:1200px;margin:0 auto;padding:80px 24px}
@@ -169,18 +186,18 @@ nav{
   text-transform:uppercase;color:#5E5E5E;
   margin-bottom:20px;
 }
-.section-dark .eyebrow{color:#79D3D6}
-.section-wine .eyebrow{color:#79D3D6}
+.section-dark .eyebrow{color:var(--peach)}
+.section-wine .eyebrow{color:var(--peach)}
 
 /* ── SOBRE MIMI (home) ── */
 .sobre-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:clamp(24px,3vw,34px);
   line-height:1.25;letter-spacing:-.01em;
-  color:#092C52;margin-bottom:24px;
+  color:var(--ink);margin-bottom:24px;
 }
 .sobre-link{
-  font-weight:600;font-size:15px;color:#003A79;
+  font-weight:600;font-size:15px;color:var(--accent-dark);
   display:inline-flex;align-items:center;gap:4px;
 }
 .sobre-link:hover{opacity:1;text-decoration:underline}
@@ -194,10 +211,10 @@ nav{
 .cases-header h2{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:32px;
-  letter-spacing:-.01em;color:#092C52;
+  letter-spacing:-.01em;color:var(--ink);
 }
 .cases-link{
-  font-weight:600;font-size:14px;color:#003A79;
+  font-weight:600;font-size:14px;color:var(--accent-dark);
 }
 .cases-grid{
   display:grid;
@@ -237,7 +254,7 @@ nav{
 .case-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:19px;
-  line-height:1.2;color:#092C52;
+  line-height:1.2;color:var(--ink);
 }
 .case-result{
   font-size:14px;line-height:1.55;color:#5E5E5E;
@@ -246,13 +263,13 @@ nav{
 
 /* ── QUOTE ── */
 .quote-box{
-  background:#EEF0F6;border-radius:16px;padding:40px;
+  background:var(--mist);border-radius:16px;padding:40px;
   margin-top:56px;
 }
 .quote-text{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:22px;
-  line-height:1.4;color:#092C52;
+  line-height:1.4;color:var(--ink);
   margin-bottom:14px;
 }
 .quote-author{font-size:14px;color:#5E5E5E}
@@ -268,7 +285,7 @@ nav{
   line-height:1.2;letter-spacing:-.01em;
   color:#fff;margin-bottom:22px;
 }
-.manifesto-title span{color:#FDDE3F}
+.manifesto-title span{color:var(--mustard)}
 .manifesto-body{
   font-size:17px;line-height:1.7;
   color:rgba(255,255,255,.75);
@@ -277,8 +294,8 @@ nav{
 
 /* ── CTA BOX ── */
 .cta-box{
-  background:#E8F4F5;
-  border:1px solid #79D3D6;
+  background:#F6E6D2;
+  border:1px solid #E6CBA8;
   border-radius:20px;padding:56px;
   display:flex;align-items:center;
   justify-content:space-between;gap:40px;
@@ -288,14 +305,14 @@ nav{
 .cta-box-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:clamp(24px,3.5vw,40px);
-  line-height:1.1;letter-spacing:-.02em;color:#092C52;
+  line-height:1.1;letter-spacing:-.02em;color:var(--ink);
   margin-bottom:14px;
 }
 .cta-box-text{font-size:16px;line-height:1.65;color:#5E5E5E}
 
 /* ── FOOTER ── */
 footer{
-  background:#092C52;color:#fff;
+  background:var(--forest);color:#fff;
   padding:56px 40px 32px;
 }
 .footer-inner{
@@ -309,16 +326,16 @@ footer{
 }
 .footer-brand{
   font-family:'DM Serif Display',serif;
-  font-size:22px;color:#FDDE3F;margin-bottom:12px;
+  font-size:22px;color:var(--peach);margin-bottom:12px;
 }
-.footer-desc{font-size:14px;color:#8FA6C4;line-height:1.7;max-width:260px}
+.footer-desc{font-size:14px;color:#D3DCC8;line-height:1.7;max-width:260px}
 .footer-col-label{
   font-size:11px;text-transform:uppercase;
   letter-spacing:.14em;font-weight:600;
-  color:#79D3D6;margin-bottom:14px;
+  color:var(--peach);margin-bottom:14px;
 }
 .footer-links{display:flex;flex-direction:column;gap:10px}
-.footer-links a{font-size:14px;color:#D6DCEB}
+.footer-links a{font-size:14px;color:#E8EEDF}
 .footer-links a:hover{color:#fff;opacity:1}
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.12);
@@ -405,7 +422,7 @@ footer{
   background:#FAF8FF;transition:all .2s;
 }
 .luia-module-card:hover{border-color:#a78bfa;box-shadow:0 4px 12px rgba(124,91,196,.1);transform:translateY(-2px)}
-.luia-module-icon{margin-bottom:8px;color:#092C52;line-height:0}
+.luia-module-icon{margin-bottom:8px;color:var(--ink);line-height:0}
 .luia-module-name{font-size:14px;font-weight:700;color:#4c1d95;margin-bottom:5px}
 .luia-module-desc{font-size:13px;color:#6B7280;line-height:1.55}
 
@@ -430,20 +447,20 @@ footer{
 }}
 .listra-proj-logo img{{width:100%;height:100%;object-fit:contain}}
 .listra-proj-cat{{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}}
-.listra-proj-title{{font-family:'DM Serif Display',serif;font-size:20px;color:#092C52;font-weight:700}}
+.listra-proj-title{{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);font-weight:700}}
 .listra-proj-desc{{font-size:14px;color:#5E5E5E;line-height:1.65;flex:1}}
 .listra-proj-stat{{
   display:inline-flex;align-items:baseline;gap:6px;
-  font-family:'DM Serif Display',serif;font-size:20px;color:#092C52;
+  font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);
 }}
 .listra-proj-stat span{{font-family:'DM Sans',sans-serif;font-size:12px;color:#8A8A8A;font-weight:500}}
 </style>
 <style>
 /* ── PORTFOLIO extras ── */
-.port-hero{background:#092C52;color:#fff;padding:64px 40px 72px}
+.port-hero{background:var(--moss);color:#fff;padding:64px 40px 72px}
 .port-hero-inner{max-width:1200px;margin:0 auto}
 .port-hero h1{font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:16px 0 16px}
-.port-hero p{font-size:18px;color:#D6DCEB;max-width:36em;line-height:1.65}
+.port-hero p{font-size:18px;color:#E8EEDF;max-width:36em;line-height:1.65}
 
 /* case full */
 .case-full{
@@ -466,7 +483,7 @@ footer{
   font-family:'DM Serif Display',serif;
   font-size:clamp(28px,4vw,46px);
   font-weight:700;line-height:1.08;
-  letter-spacing:-.02em;color:#092C52;
+  letter-spacing:-.02em;color:var(--ink);
   margin-bottom:12px;
 }
 .case-full-hook{
@@ -483,7 +500,7 @@ footer{
   padding:18px 28px;border-right:1px solid #E0E0E0;min-width:150px;
 }
 .case-stat-cell:last-child{border-right:none}
-.case-stat-num{font-family:'DM Serif Display',serif;font-size:32px;color:#092C52;line-height:1;margin-bottom:5px}
+.case-stat-num{font-family:'DM Serif Display',serif;font-size:32px;color:var(--ink);line-height:1;margin-bottom:5px}
 .case-stat-label{font-size:12px;color:#8A8A8A;line-height:1.4;max-width:130px}
 @media(max-width:700px){
   .case-stats-row{flex-direction:column;width:100%}
@@ -491,25 +508,25 @@ footer{
   .case-stat-cell:last-child{border-bottom:none}
 }
 .case-par{font-size:16px;color:#3a3a3a;line-height:1.8;max-width:720px;margin-bottom:14px}
-.case-par strong{color:#092C52;font-weight:700}
+.case-par strong{color:var(--ink);font-weight:700}
 .case-cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
 @media(max-width:700px){.case-cols-3{grid-template-columns:1fr}}
-.case-col-box{background:#F5F5F5;border-radius:12px;padding:18px 20px}
-.case-col-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#092C52;margin-bottom:8px}
+.case-col-box{background:var(--cream);border-radius:12px;padding:18px 20px}
+.case-col-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:8px}
 .case-col-text{font-size:14px;color:#5E5E5E;line-height:1.65}
 .case-impact-box{
-  background:#EEF0F6;border-left:4px solid #092C52;
+  background:var(--mist);border-left:4px solid var(--ink);
   border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0;
 }
-.case-impact-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#003A79;margin-bottom:6px}
+.case-impact-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-dark);margin-bottom:6px}
 .case-impact-text{font-size:15px;color:#1a1a1a;font-weight:500;line-height:1.6}
 .case-site-link{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:13px;font-weight:600;color:#003A79;
+  font-size:13px;font-weight:600;color:var(--accent-dark);
   border-bottom:1px solid rgba(0,58,121,.25);padding-bottom:2px;
   margin-top:8px;transition:all .2s;
 }
-.case-site-link:hover{color:#092C52;border-color:#092C52;opacity:1}
+.case-site-link:hover{color:var(--ink);border-color:var(--ink);opacity:1}
 
 /* subcase */
 .subcase-list{border:1px solid #E0E0E0;border-radius:16px;overflow:hidden;margin-top:16px}
@@ -529,14 +546,14 @@ footer{
 }
 .subcase-logo-sm img{width:100%;height:100%;object-fit:contain}
 .subcase-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.subcase-name{font-family:'DM Serif Display',serif;font-size:20px;color:#092C52;font-weight:700}
+.subcase-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);font-weight:700}
 .subcase-desc{font-size:13px;color:#7A7A7A;line-height:1.55}
 .subcase-right{display:flex;flex-direction:column;gap:12px}
-.subcase-num{font-family:'DM Serif Display',serif;font-size:30px;color:#092C52;line-height:1}
+.subcase-num{font-family:'DM Serif Display',serif;font-size:30px;color:var(--ink);line-height:1}
 .subcase-num-label{font-size:12px;color:#8A8A8A}
 
 /* ── cases colapsáveis ── */
-.case-badge{display:inline-block;margin-left:10px;background:#FDDE3F;color:#092C52;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;vertical-align:middle}
+.case-badge{display:inline-block;margin-left:10px;background:var(--peach);color:var(--forest);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;vertical-align:middle}
 .case-stack{display:flex;flex-direction:column;gap:16px}
 .case-featured .case-full-title{font-size:clamp(30px,4.2vw,48px)}
 .section-gray .case-col-box{background:#fff;border:1px solid #E0E0E0}
@@ -552,13 +569,13 @@ footer{
 .case-peek{margin-top:4px}
 .case-toggle{
   display:inline-flex;align-items:center;gap:8px;margin:20px 0 4px;
-  font-family:inherit;font-size:14px;font-weight:600;color:#003A79;
-  background:transparent;border:1px solid #003A79;border-radius:9px;
+  font-family:inherit;font-size:14px;font-weight:600;color:var(--accent-dark);
+  background:transparent;border:1px solid var(--accent-dark);border-radius:9px;
   padding:11px 20px;cursor:pointer;min-height:44px;
   transition:background .2s,color .2s;
 }
-.case-toggle:hover{background:#003A79;color:#fff}
-.case-toggle:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.case-toggle:hover{background:var(--accent-dark);color:#fff}
+.case-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .case-toggle svg{transition:transform .25s}
 .case-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .cs-sub-right .case-toggle{margin:0;align-self:flex-start}
@@ -568,11 +585,11 @@ footer{
 .cs-sub-logo-wrap{width:56px;height:56px;border:1px solid #E0E0E0;border-radius:10px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff}
 .cs-sub-logo-wrap img{width:100%;height:100%;object-fit:contain;display:block}
 .cs-sub-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.cs-sub-title{font-family:'DM Serif Display',serif;font-size:22px;color:#092C52;font-weight:700;margin:0 0 6px}
+.cs-sub-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);font-weight:700;margin:0 0 6px}
 .cs-sub-desc{font-size:13px;color:#7A7A7A;line-height:1.55;margin:0}
 .cs-sub-right{display:flex;flex-direction:column;gap:16px;min-width:0}
 .cs-sub-impact{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
-.cs-sub-num{font-family:'DM Serif Display',serif;font-size:30px;color:#092C52;line-height:1}
+.cs-sub-num{font-family:'DM Serif Display',serif;font-size:30px;color:var(--ink);line-height:1}
 .cs-sub-context{font-size:13px;color:#8A8A8A}
 @media(max-width:768px){.subcase-item{grid-template-columns:1fr!important}}
 
@@ -659,8 +676,8 @@ section[id]{scroll-margin-top:72px}
 .proj-luia .proj-hero{background:linear-gradient(135deg,#0d0618 0%,#1a0a35 60%,#16083a 100%)}
 .proj-festa{--fg:#2B1B5E;--fg2:#4A3A82;--num:#4C1D95;--chip-bg:rgba(255,255,255,.5);--chip-bd:rgba(43,27,94,.18);--live:#14532d;--live-bg:rgba(255,255,255,.6);--live-bd:rgba(20,83,45,.25);--stat-bg:rgba(255,255,255,.5);--stat-bd:rgba(43,27,94,.16);--btn-bd:rgba(43,27,94,.45);--btn-hover:rgba(255,255,255,.55)}
 .proj-festa .proj-hero{background:linear-gradient(135deg,#E3D9FA 0%,#C9B8F2 100%)}
-.proj-audix{--fg:#fff;--fg2:#D6DCEB;--num:#FDDE3F;--chip-bg:rgba(255,255,255,.12);--chip-bd:rgba(255,255,255,.25);--live:#FDDE3F;--live-bg:rgba(253,222,63,.12);--live-bd:rgba(253,222,63,.35);--stat-bg:rgba(255,255,255,.06);--stat-bd:rgba(255,255,255,.2);--btn-bd:rgba(255,255,255,.5);--btn-hover:rgba(255,255,255,.14)}
-.proj-audix .proj-hero{background:linear-gradient(135deg,#092C52 0%,#0d3f73 100%)}
+.proj-audix{--fg:#fff;--fg2:#E8EEDF;--num:var(--peach);--chip-bg:rgba(255,255,255,.12);--chip-bd:rgba(255,255,255,.25);--live:var(--peach);--live-bg:rgba(240,201,180,.12);--live-bd:rgba(240,201,180,.35);--stat-bg:rgba(255,255,255,.06);--stat-bd:rgba(255,255,255,.2);--btn-bd:rgba(255,255,255,.5);--btn-hover:rgba(255,255,255,.14)}
+.proj-audix .proj-hero{background:linear-gradient(135deg,var(--forest) 0%,var(--moss) 100%)}
 @media(max-width:900px){
  .proj-hero{grid-template-columns:1fr;gap:20px;padding:24px 22px}
  .proj-stats{width:100%}
@@ -700,7 +717,7 @@ section[id]{scroll-margin-top:72px}
 <!-- HERO -->
 <section class="port-hero">
   <div class="port-hero-inner">
-    <div style="display:inline-block;background:#FDDE3F;color:#092C52;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:20px">Portfólio</div>
+    <div style="display:inline-block;background:var(--peach);color:var(--forest);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:20px">Portfólio</div>
     <h1>Cada projeto aqui tem um problema real por trás, uma decisão difícil no meio e um resultado concreto no final.</h1>
     <p>Por trás de cada projeto daqui existe um problema real, algumas decisões difíceis e, quando deu certo, um resultado que valeu a pena medir. Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota quando precisa e continua melhorando depois que vai para o mundo.</p>
   </div>
@@ -1018,7 +1035,7 @@ section[id]{scroll-margin-top:72px}
 <section class="section-white" id="labs">
   <div class="labs-inner reveal">
     <div class="eyebrow" style="color:#5E5E5E">Labs &amp; Experimentos</div>
-    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:#092C52;margin-bottom:8px">Produtos e projetos próprios</h2>
+    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:var(--ink);margin-bottom:8px">Produtos e projetos próprios</h2>
     <p style="font-size:17px;color:#5E5E5E;margin-bottom:32px;max-width:640px">Produtos que concebo, desenho e construo inteiramente, onde sou PM, designer e desenvolvedora ao mesmo tempo. Aqui não tem cliente: tem causa.</p>
     <div class="proj-list">
 <article class="proj proj-festa" id="proj-festa">
@@ -1084,9 +1101,9 @@ section[id]{scroll-margin-top:72px}
 <article class="proj proj-audix" id="proj-audix">
   <div class="proj-hero"><div class="proj-hero-main"><div class="proj-badges"><span class="proj-badge">Produto próprio</span><span class="proj-badge">Uso pessoal</span><span class="proj-badge proj-badge-live">● Em produção</span></div><h3 class="proj-title">Audix</h3><p class="proj-tag">Transcritor de áudio e vídeo, criado para substituir uma assinatura de US$ 20 por mês.</p><div class="proj-links"><a href="https://transcrevedor.onrender.com" target="_blank" rel="noopener" class="proj-link">Abrir o Audix →</a></div><button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-more-audix" data-more="Ler mais" data-less="Recolher"><span class="case-toggle-label">Ler mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-num">US$ 0</div><div class="proj-stat-label">de mensalidade, com os planos gratuitos da Groq e do Render</div></div><div class="proj-stat"><div class="proj-stat-num">~8 h</div><div class="proj-stat-label">de áudio por dia no plano gratuito da Groq</div></div><div class="proj-stat"><div class="proj-stat-num">7</div><div class="proj-stat-label">formatos de áudio e vídeo aceitos</div></div></div></div>
   <div class="case-more proj-body" id="case-more-audix" hidden>
-    <div style="background:#FAF8FF;border:1px solid #E8E0F8;border-left:4px solid #092C52;border-radius:14px;padding:22px 26px;margin:0 0 24px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#092C52;margin-bottom:8px">Problema</div><p class="case-par" style="margin-bottom:0;max-width:100%">A necessidade real era transcrever reuniões de trabalho todos os dias, sem limite prático, com autonomia e sem depender de um serviço de terceiros que guarda os arquivos.</p></div>
+    <div style="background:#FAF8FF;border:1px solid #E8E0F8;border-left:4px solid var(--ink);border-radius:14px;padding:22px 26px;margin:0 0 24px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:8px">Problema</div><p class="case-par" style="margin-bottom:0;max-width:100%">A necessidade real era transcrever reuniões de trabalho todos os dias, sem limite prático, com autonomia e sem depender de um serviço de terceiros que guarda os arquivos.</p></div>
     <div class="luia-modules-grid"><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><div class="luia-module-name">Arrastar e transcrever</div><div class="luia-module-desc">MP3, MP4, M4A, WAV, MOV, WEBM e OGG, com barra de progresso durante o envio e a transcrição.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></div><div class="luia-module-name">Compressão automática</div><div class="luia-module-desc">Vídeos e áudios acima de 25 MB são otimizados com ffmpeg antes do envio, para caber no limite da API.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="luia-module-name">Texto editável</div><div class="luia-module-desc">Resultado em caixa editável, com copiar tudo, baixar em .txt e histórico das últimas 10 transcrições.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="luia-module-name">Privacidade e acesso</div><div class="luia-module-desc">O arquivo enviado nunca é gravado em disco, só o texto final. Na nuvem, o acesso é protegido por senha.</div></div></div>
-    <div class="case-col-box" style="margin-bottom:24px"><div class="case-col-label">O que fiz</div><ul class="case-list" style="--dot:#092C52"><li>Escrita do PRD, com problema, escopo, não-objetivos e requisitos</li><li>Desenho para rodar do mesmo jeito no computador e na nuvem</li><li>Desenvolvimento e publicação, incluindo a correção de falhas com arquivos grandes, com a transcrição passando a rodar em segundo plano</li></ul></div>
+    <div class="case-col-box" style="margin-bottom:24px"><div class="case-col-label">O que fiz</div><ul class="case-list" style="--dot:var(--ink)"><li>Escrita do PRD, com problema, escopo, não-objetivos e requisitos</li><li>Desenho para rodar do mesmo jeito no computador e na nuvem</li><li>Desenvolvimento e publicação, incluindo a correção de falhas com arquivos grandes, com a transcrição passando a rodar em segundo plano</li></ul></div>
     <div class="luia-tags-row"><span class="luia-tag">Python</span><span class="luia-tag">Groq · Whisper Large V3 Turbo</span><span class="luia-tag">ffmpeg</span><span class="luia-tag">Docker</span><span class="luia-tag">Render</span></div>
   </div>
 </article>
@@ -1167,17 +1184,17 @@ window.addEventListener('hashchange',openCaseFromHash);
 window.addEventListener('load',openCaseFromHash);
 </script>
 <style id="cookie-css">
-.ck-banner{position:fixed;left:20px;bottom:20px;z-index:80;max-width:400px;background:#fff;border:1px solid #D9DEE8;border-radius:16px;box-shadow:0 14px 40px rgba(9,44,82,.22);padding:20px 22px;font-family:'DM Sans',sans-serif;color:#3a3a3a}
+.ck-banner{position:fixed;left:20px;bottom:20px;z-index:80;max-width:400px;background:#fff;border:1px solid #DDD6C8;border-radius:16px;box-shadow:0 14px 40px rgba(46,58,41,.22);padding:20px 22px;font-family:'DM Sans',sans-serif;color:#3a3a3a}
 .ck-banner[hidden]{display:none}
-.ck-title{font-size:15px;font-weight:700;color:#092C52;margin-bottom:6px}
+.ck-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .ck-text{font-size:13.5px;line-height:1.55;margin-bottom:14px}
 .ck-actions{display:flex;gap:10px;flex-wrap:wrap}
-.ck-btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid #092C52;transition:background .2s,color .2s}
-.ck-accept{background:#092C52;color:#fff}
-.ck-accept:hover{background:#0d3f73}
-.ck-reject{background:#fff;color:#092C52}
-.ck-reject:hover{background:#EEF0F6}
-.ck-btn:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.ck-btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.ck-accept{background:var(--forest);color:#fff}
+.ck-accept:hover{background:var(--forest)}
+.ck-reject{background:#fff;color:var(--ink)}
+.ck-reject:hover{background:var(--mist)}
+.ck-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .ck-link:hover{text-decoration:underline}
 @media(max-width:600px){.ck-banner{left:12px;right:12px;bottom:12px;max-width:none;padding:18px}}
@@ -1207,7 +1224,7 @@ window.dataLayer.push({event:'whatsapp_click',whatsapp_origem:o,page_path:locati
 <style id="wa-float-css">
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:61;display:inline-flex;align-items:center;gap:0;height:56px;min-width:56px;border-radius:999px;background:#25D366;color:#fff;box-shadow:0 8px 22px rgba(18,140,70,.35);justify-content:center;transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none}
 .wa-float:hover{background:#1ebe5b;transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,140,70,.42);opacity:1}
-.wa-float:focus-visible{outline:3px solid #092C52;outline-offset:3px}
+.wa-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wa-float-label{max-width:0;overflow:hidden;white-space:nowrap;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;transition:max-width .3s,margin .3s}
 @media(hover:hover){.wa-float:hover .wa-float-label,.wa-float:focus-visible .wa-float-label{max-width:170px;margin:0 20px 0 8px}.wa-float:hover,.wa-float:focus-visible{padding-left:18px}}
 .to-top{bottom:88px!important}
@@ -1215,10 +1232,10 @@ window.dataLayer.push({event:'whatsapp_click',whatsapp_origem:o,page_path:locati
 </style>
 <a class="wa-float" id="wa-float" href="https://wa.me/5581986973828?text=Ol%C3%A1%2C%20L%C3%ADvia!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Falar com a Lívia no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.6-1.6l.8-1-1-2z"/></svg><span class="wa-float-label">Falar no WhatsApp</span></a>
 <style id="to-top-css">
-.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1.5px solid #092C52;background:#fff;color:#092C52;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(9,44,82,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(46,58,41,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s}
 .to-top.show{opacity:1;visibility:visible;transform:none}
-.to-top:hover{background:#092C52;color:#FDDE3F}
-.to-top:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.to-top:hover{background:var(--forest);color:var(--peach)}
+.to-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.to-top{right:14px;bottom:14px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>

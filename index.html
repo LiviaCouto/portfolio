@@ -27,12 +27,29 @@ try{if(localStorage.getItem('cookie-consent')==='granted'){gtag('consent','updat
 <meta name="twitter:title" content="Lívia do Couto Silva — Senior Product Manager">
 <meta name="twitter:description" content="Senior Product Manager & AI Product Strategist. Produtos digitais complexos, discovery e IA.">
 <meta name="twitter:image" content="https://liviacouto.vercel.app/og-image.png">
-<meta name="theme-color" content="#092C52">
+<meta name="theme-color" content="#46583E">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23092C52'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FDDE3F'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23092C52'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2346583E'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F0C9B4'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%2346583E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style id="tokens">
+/* PALETA (sálvia + terracota): troque aqui para mudar o site inteiro */
+:root{
+  --ink:#2E3A29;        /* floresta: títulos e textos fortes */
+  --forest:#2E3A29;     /* fundos escuros: rodapé, avatares, botões escuros */
+  --moss:#46583E;       /* sálvia profunda: hero */
+  --accent:#B4532F;     /* terracota: botões, números, destaques sobre claro */
+  --accent-dark:#7A3822;/* terracota queimado: links e textos pequenos */
+  --telha:#9B4A30;      /* dobra do meio (Manifesto) */
+  --peach:#F0C9B4;      /* pêssego: destaques sobre fundo escuro */
+  --mustard:#F2C14E;    /* mostarda: palavras em destaque no Manifesto */
+  --cream:#F3EFE6;      /* seções cinza, agora creme */
+  --mist:#EEF2E8;      /* névoa de sálvia: caixas de citação */
+}
+/* foco visível sobre fundos escuros */
+.hero a:focus-visible,.port-hero a:focus-visible,footer a:focus-visible,footer button:focus-visible{outline-color:var(--peach)!important}
+</style>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -54,12 +71,12 @@ nav{
 
 .nav-brand{
   display:flex;align-items:center;gap:10px;
-  font-size:16px;font-weight:700;color:#092C52;
+  font-size:16px;font-weight:700;color:var(--ink);
 }
 .nav-brand-dot{
   width:16px;height:16px;border-radius:50%;
-  background:#FDDE3F;
-  box-shadow:0 0 0 3px #092C52, 0 0 0 5px #FDDE3F;
+  background:var(--accent);
+  box-shadow:0 0 0 3px var(--forest), 0 0 0 5px var(--accent);
   flex-shrink:0;
 }
 .nav-links{display:flex;align-items:center;gap:32px}
@@ -69,13 +86,13 @@ nav{
   padding-bottom:6px;border-bottom:3px solid transparent;
   transition:all .2s;
 }
-.nav-links a:hover{color:#092C52;border-bottom-color:#092C52;opacity:1}
-.nav-links a.nav-cta{display:none;font-size:14px;font-weight:700;color:#092C52;background:#FDDE3F;border:1.5px solid #FDDE3F;border-radius:999px;padding:9px 18px;align-items:center;gap:8px;line-height:1;transition:background .2s,transform .2s}
-.nav-links a.nav-cta:hover{background:#ffe84d;border-color:#ffe84d;color:#092C52;transform:translateY(-1px)}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--ink);opacity:1}
+.nav-links a.nav-cta{display:none;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:9px 18px;align-items:center;gap:8px;line-height:1;transition:background .2s,transform .2s}
+.nav-links a.nav-cta:hover{background:#C65F38;border-color:#C65F38;color:#fff;transform:translateY(-1px)}
 @media(min-width:900px){.nav-links a.nav-cta{display:inline-flex}}
 .nav-links a.active{
-  color:#092C52;font-weight:700;
-  border-bottom-color:#FDDE3F;
+  color:var(--ink);font-weight:700;
+  border-bottom-color:var(--accent);
 }
 @media(max-width:640px){
   nav{padding:0 20px}
@@ -85,7 +102,7 @@ nav{
 
 /* ── HERO ── */
 .hero{
-  background:#092C52;
+  background:var(--moss);
   color:#fff;
   padding:72px 40px 84px;
 }
@@ -102,7 +119,7 @@ nav{
 }
 .hero-eyebrow{
   font-size:13px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:#79D3D6;
+  text-transform:uppercase;color:var(--peach);
   margin-bottom:18px;
 }
 .hero-title{
@@ -114,17 +131,17 @@ nav{
 }
 .hero-sub{
   font-size:18px;line-height:1.65;
-  color:#D6DCEB;max-width:32em;
+  color:#E8EEDF;max-width:32em;
   margin-bottom:32px;
 }
 .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
 .btn-primary{
   font-weight:600;font-size:15px;
   padding:14px 24px;border-radius:10px;
-  background:#FDDE3F;color:#092C52;
+  background:var(--peach);color:var(--forest);
   transition:all .2s;
 }
-.btn-primary:hover{background:#ffe84d;opacity:1;transform:translateY(-1px)}
+.btn-primary:hover{background:#F6D6C6;opacity:1;transform:translateY(-1px)}
 .btn-outline{
   font-weight:600;font-size:15px;
   padding:14px 24px;border-radius:10px;
@@ -140,11 +157,11 @@ nav{
 .stat-num{
   font-family:'DM Serif Display',serif;
   font-size:52px;font-weight:700;
-  color:#FDDE3F;line-height:1;
+  color:var(--peach);line-height:1;
 }
 .hero-stats svg{display:block;flex:none}
 .stat-label{
-  font-size:13px;color:#8FA6C4;
+  font-size:13px;color:#D3DCC8;
   margin-top:6px;line-height:1.45;
 }
 .hero-photo-col div{
@@ -160,8 +177,8 @@ nav{
 
 /* ── SECTIONS ── */
 .section-white{background:#fff}
-.section-gray{background:#F5F5F5}
-.section-dark{background:#092C52;color:#fff}
+.section-gray{background:var(--cream)}
+.section-dark{background:var(--forest);color:#fff}
 .section-wine{background:#3a1c10;color:#fff}
 
 .section-inner{max-width:1200px;margin:0 auto;padding:80px 24px}
@@ -172,18 +189,18 @@ nav{
   text-transform:uppercase;color:#5E5E5E;
   margin-bottom:20px;
 }
-.section-dark .eyebrow{color:#79D3D6}
-.section-wine .eyebrow{color:#79D3D6}
+.section-dark .eyebrow{color:var(--peach)}
+.section-wine .eyebrow{color:var(--peach)}
 
 /* ── SOBRE MIMI (home) ── */
 .sobre-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:clamp(24px,3vw,34px);
   line-height:1.25;letter-spacing:-.01em;
-  color:#092C52;margin-bottom:24px;
+  color:var(--ink);margin-bottom:24px;
 }
 .sobre-link{
-  font-weight:600;font-size:15px;color:#003A79;
+  font-weight:600;font-size:15px;color:var(--accent-dark);
   display:inline-flex;align-items:center;gap:4px;
 }
 .sobre-link:hover{opacity:1;text-decoration:underline}
@@ -200,10 +217,10 @@ nav{
 .cases-header h2{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:32px;
-  letter-spacing:-.01em;color:#092C52;
+  letter-spacing:-.01em;color:var(--ink);
 }
 .cases-link{
-  font-weight:600;font-size:14px;color:#003A79;
+  font-weight:600;font-size:14px;color:var(--accent-dark);
 }
 .cases-grid{
   display:grid;
@@ -225,8 +242,8 @@ nav{
 }
 .case-card-link{display:flex;color:inherit;text-decoration:none;border-radius:14px}
 .case-card-link>.case-card{flex:1;width:100%}
-.case-card-link:focus-visible{outline:3px solid #FDDE3F;outline-offset:3px}
-.case-card-link:hover .case-title{text-decoration:underline;text-decoration-color:#FDDE3F;text-underline-offset:4px}
+.case-card-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.case-card-link:hover .case-title{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .case-card-top{
   display:flex;align-items:flex-start;gap:14px;
   margin-bottom:14px;
@@ -247,7 +264,7 @@ nav{
 .case-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:19px;
-  line-height:1.2;color:#092C52;
+  line-height:1.2;color:var(--ink);
 }
 .case-result{
   font-size:14px;line-height:1.55;color:#5E5E5E;
@@ -261,13 +278,13 @@ nav{
 .section-gray .cases-link{font-size:13.5px}
 .cases-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%)}
 .cases-marquee::-webkit-scrollbar{display:none}
-.cases-marquee:focus-visible{outline:3px solid #FDDE3F;outline-offset:-3px}
+.cases-marquee:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .marquee-track{display:flex;gap:24px;width:max-content;padding:0 24px;align-items:stretch}
 .marquee-track .case-card-link{flex:0 0 340px;width:340px}
 .marquee-ctl{display:flex;justify-content:center;padding:6px 24px 72px}
-.marquee-btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600;color:#003A79;background:#fff;border:1px solid #003A79;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
-.marquee-btn:hover{background:#003A79;color:#fff}
-.marquee-btn:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.marquee-btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600;color:var(--accent-dark);background:#fff;border:1px solid var(--accent-dark);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.marquee-btn:hover{background:var(--accent-dark);color:#fff}
+.marquee-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .marquee-btn .ic-play{display:none}
 .marquee-btn[aria-pressed="true"] .ic-play{display:block}
 .marquee-btn[aria-pressed="true"] .ic-pause{display:none}
@@ -277,7 +294,7 @@ nav{
 /* botão WhatsApp do Vamos conversar */
 .cta-wa{font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;padding:17px 30px;border-radius:12px;background:#25D366;border:1.5px solid #25D366;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;position:relative;transition:background .2s,transform .2s,box-shadow .2s}
 .cta-wa:hover{background:#1ebe5b;border-color:#1ebe5b;transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,140,70,.28);opacity:1}
-.cta-wa:focus-visible{outline:3px solid #092C52;outline-offset:3px}
+.cta-wa:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .cta-wa::after{content:'';position:absolute;inset:-1.5px;border-radius:12px;border:2px solid #25D366;opacity:0;animation:waPulse 2.6s ease-out infinite;pointer-events:none}
 .cta-wa:hover::after{animation:none}
 @keyframes waPulse{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.14,1.35)}}
@@ -285,13 +302,13 @@ nav{
 
 /* ── QUOTE ── */
 .quote-box{
-  background:#EEF0F6;border-radius:16px;padding:40px;
+  background:var(--mist);border-radius:16px;padding:40px;
   margin-top:56px;
 }
 .quote-text{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:22px;
-  line-height:1.4;color:#092C52;
+  line-height:1.4;color:var(--ink);
   margin-bottom:14px;
 }
 .quote-author{font-size:14px;color:#5E5E5E}
@@ -307,7 +324,7 @@ nav{
   line-height:1.2;letter-spacing:-.01em;
   color:#fff;margin-bottom:22px;
 }
-.manifesto-title span{color:#FDDE3F}
+.manifesto-title span{color:var(--mustard)}
 .manifesto-body{
   font-size:17px;line-height:1.7;
   color:rgba(255,255,255,.75);
@@ -316,8 +333,8 @@ nav{
 
 /* ── CTA BOX ── */
 .cta-box{
-  background:#E8F4F5;
-  border:1px solid #79D3D6;
+  background:#F6E6D2;
+  border:1px solid #E6CBA8;
   border-radius:20px;padding:56px;
   display:flex;align-items:center;
   justify-content:space-between;gap:40px;
@@ -327,14 +344,14 @@ nav{
 .cta-box-title{
   font-family:'DM Serif Display',serif;
   font-weight:700;font-size:clamp(24px,3.5vw,40px);
-  line-height:1.1;letter-spacing:-.02em;color:#092C52;
+  line-height:1.1;letter-spacing:-.02em;color:var(--ink);
   margin-bottom:14px;
 }
 .cta-box-text{font-size:16px;line-height:1.65;color:#5E5E5E}
 
 /* ── FOOTER ── */
 footer{
-  background:#092C52;color:#fff;
+  background:var(--forest);color:#fff;
   padding:56px 40px 32px;
 }
 .footer-inner{
@@ -348,16 +365,16 @@ footer{
 }
 .footer-brand{
   font-family:'DM Serif Display',serif;
-  font-size:22px;color:#FDDE3F;margin-bottom:12px;
+  font-size:22px;color:var(--peach);margin-bottom:12px;
 }
-.footer-desc{font-size:14px;color:#8FA6C4;line-height:1.7;max-width:260px}
+.footer-desc{font-size:14px;color:#D3DCC8;line-height:1.7;max-width:260px}
 .footer-col-label{
   font-size:11px;text-transform:uppercase;
   letter-spacing:.14em;font-weight:600;
-  color:#79D3D6;margin-bottom:14px;
+  color:var(--peach);margin-bottom:14px;
 }
 .footer-links{display:flex;flex-direction:column;gap:10px}
-.footer-links a{font-size:14px;color:#D6DCEB}
+.footer-links a{font-size:14px;color:#E8EEDF}
 .footer-links a:hover{color:#fff;opacity:1}
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.12);
@@ -420,23 +437,23 @@ footer{
 
       <!-- redes sociais -->
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px">
-        <a href="https://www.linkedin.com/in/liviacoouto/" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='#FDDE3F';this.style.color='#FDDE3F'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
+        <a href="https://www.linkedin.com/in/liviacoouto/" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           LinkedIn
         </a>
-        <a href="https://github.com/LiviaCouto" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='#FDDE3F';this.style.color='#FDDE3F'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
+        <a href="https://github.com/LiviaCouto" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           GitHub
         </a>
-        <a href="https://wa.me/5581986973828" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='#FDDE3F';this.style.color='#FDDE3F'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
+        <a href="https://wa.me/5581986973828" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.6-1.6l.8-1-1-2z"/></svg>
           WhatsApp
         </a>
-        <a href="mailto:liviacouto.ps@gmail.com" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='#FDDE3F';this.style.color='#FDDE3F'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
+        <a href="mailto:liviacouto.ps@gmail.com" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           E-mail
         </a>
-        <a href="http://lattes.cnpq.br/6141184200310942" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='#FDDE3F';this.style.color='#FDDE3F'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
+        <a href="http://lattes.cnpq.br/6141184200310942" target="_blank" style="display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:8px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.25)';this.style.color='rgba(255,255,255,.7)'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>
           Lattes
         </a>
@@ -598,9 +615,9 @@ footer{
 </section>
 
 <!-- MANIFESTO — vinho escuro -->
-<section style="background:#4E042E;color:#fff">
+<section style="background:var(--telha);color:#fff">
   <div class="manifesto-inner reveal">
-    <div class="eyebrow" style="color:#79D3D6">Manifesto</div>
+    <div class="eyebrow" style="color:var(--peach)">Manifesto</div>
     <p class="manifesto-title">Produtos diferentes.
 Mercados diferentes.
 O mesmo desafio:
@@ -615,7 +632,7 @@ de construir a <span>solução.</span></p>
   <div class="section-inner">
     <div class="cta-box reveal">
       <div style="max-width:32em">
-        <div class="eyebrow" style="color:#2e9858">Vamos conversar</div>
+        <div class="eyebrow" style="color:var(--accent-dark)">Vamos conversar</div>
         <h2 class="cta-box-title">Produto também é escuta.</h2>
         <p class="cta-box-text">Se existe um problema difícil na sua frente, talvez eu possa ajudar a organizá-lo. Vamos conversar.</p>
       </div>
@@ -711,17 +728,17 @@ document.addEventListener('visibilitychange',function(){last=0});
 })();
 </script>
 <style id="cookie-css">
-.ck-banner{position:fixed;left:20px;bottom:20px;z-index:80;max-width:400px;background:#fff;border:1px solid #D9DEE8;border-radius:16px;box-shadow:0 14px 40px rgba(9,44,82,.22);padding:20px 22px;font-family:'DM Sans',sans-serif;color:#3a3a3a}
+.ck-banner{position:fixed;left:20px;bottom:20px;z-index:80;max-width:400px;background:#fff;border:1px solid #DDD6C8;border-radius:16px;box-shadow:0 14px 40px rgba(46,58,41,.22);padding:20px 22px;font-family:'DM Sans',sans-serif;color:#3a3a3a}
 .ck-banner[hidden]{display:none}
-.ck-title{font-size:15px;font-weight:700;color:#092C52;margin-bottom:6px}
+.ck-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .ck-text{font-size:13.5px;line-height:1.55;margin-bottom:14px}
 .ck-actions{display:flex;gap:10px;flex-wrap:wrap}
-.ck-btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid #092C52;transition:background .2s,color .2s}
-.ck-accept{background:#092C52;color:#fff}
-.ck-accept:hover{background:#0d3f73}
-.ck-reject{background:#fff;color:#092C52}
-.ck-reject:hover{background:#EEF0F6}
-.ck-btn:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.ck-btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.ck-accept{background:var(--forest);color:#fff}
+.ck-accept:hover{background:var(--forest)}
+.ck-reject{background:#fff;color:var(--ink)}
+.ck-reject:hover{background:var(--mist)}
+.ck-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .ck-link:hover{text-decoration:underline}
 @media(max-width:600px){.ck-banner{left:12px;right:12px;bottom:12px;max-width:none;padding:18px}}
@@ -751,7 +768,7 @@ window.dataLayer.push({event:'whatsapp_click',whatsapp_origem:o,page_path:locati
 <style id="wa-float-css">
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:61;display:inline-flex;align-items:center;gap:0;height:56px;min-width:56px;border-radius:999px;background:#25D366;color:#fff;box-shadow:0 8px 22px rgba(18,140,70,.35);justify-content:center;transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none}
 .wa-float:hover{background:#1ebe5b;transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,140,70,.42);opacity:1}
-.wa-float:focus-visible{outline:3px solid #092C52;outline-offset:3px}
+.wa-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wa-float-label{max-width:0;overflow:hidden;white-space:nowrap;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;transition:max-width .3s,margin .3s}
 @media(hover:hover){.wa-float:hover .wa-float-label,.wa-float:focus-visible .wa-float-label{max-width:170px;margin:0 20px 0 8px}.wa-float:hover,.wa-float:focus-visible{padding-left:18px}}
 .to-top{bottom:88px!important}
@@ -759,10 +776,10 @@ window.dataLayer.push({event:'whatsapp_click',whatsapp_origem:o,page_path:locati
 </style>
 <a class="wa-float" id="wa-float" href="https://wa.me/5581986973828?text=Ol%C3%A1%2C%20L%C3%ADvia!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Falar com a Lívia no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l1-1.6-2-1-1 .8a3.6 3.6 0 0 1-1.6-1.6l.8-1-1-2z"/></svg><span class="wa-float-label">Falar no WhatsApp</span></a>
 <style id="to-top-css">
-.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1.5px solid #092C52;background:#fff;color:#092C52;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(9,44,82,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(46,58,41,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s}
 .to-top.show{opacity:1;visibility:visible;transform:none}
-.to-top:hover{background:#092C52;color:#FDDE3F}
-.to-top:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.to-top:hover{background:var(--forest);color:var(--peach)}
+.to-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.to-top{right:14px;bottom:14px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
