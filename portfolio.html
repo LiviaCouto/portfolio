@@ -566,6 +566,48 @@ footer{
   .cs-stat-value{font-size:28px!important}
 }
 </style>
+<style id="compact">
+/* ── LAYOUT COMPACTO DOS CASES ── */
+section[id]{scroll-margin-top:72px}
+.case-full{padding:40px 0}
+.case-identity{margin-bottom:14px}
+.case-full-hook{margin-bottom:20px}
+.case-stats-row{margin-bottom:20px}
+.case-stat-cell{padding:14px 22px}
+.case-stat-num{font-size:26px}
+.case-index{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.case-index a{font-size:13px;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;text-decoration:none;transition:background .2s,color .2s}
+.case-index a:hover,.case-index a:focus-visible{background:#FDDE3F;color:#092C52;border-color:#FDDE3F;outline:none}
+@media(min-width:901px){
+ .case-full{padding:36px 0}
+ .case-full-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:start}
+ .case-full-inner>*{grid-column:1}
+ .case-full-inner>.case-stats-row{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
+ .case-featured .case-full-inner>.case-stats-row{grid-row:1 / span 4}
+ .case-full-inner>.case-more{grid-column:1 / -1}
+ .case-identity{margin-bottom:12px}
+ .case-full-title{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+ .case-featured .case-full-title{font-size:clamp(28px,3.2vw,40px)}
+ .case-full-hook{font-size:16px;margin-bottom:16px;max-width:560px}
+ .case-stat-cell{padding:14px 20px;min-width:118px}
+ .case-stat-num{font-size:24px}
+ .case-stat-label{max-width:120px;font-size:11.5px}
+ .case-toggle{margin-top:4px;justify-self:start}
+}
+@media(max-width:700px){
+ .case-full{padding:28px 0}
+ .case-identity{margin-bottom:10px;gap:10px}
+ .case-full-title,.case-featured .case-full-title{font-size:26px;margin-bottom:8px}
+ .case-full-hook{font-size:15px;line-height:1.5;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .case-stats-row{flex-direction:row!important;gap:0!important;margin-bottom:14px;width:100%}
+ .case-stat-cell{flex:1;min-width:0;padding:10px;border-right:1px solid #E0E0E0!important;border-bottom:none!important}
+ .case-stat-cell:last-child{border-right:none!important}
+ .case-stat-num{font-size:19px;margin-bottom:4px}
+ .case-stat-label{font-size:10.5px;max-width:none;line-height:1.3}
+ .case-index{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px}
+ .case-index a{white-space:nowrap;flex-shrink:0}
+}
+</style>
 </head>
 <body>
 
@@ -588,7 +630,7 @@ footer{
     <h1>Cada projeto aqui tem um problema real por trás, uma decisão difícil no meio e um resultado concreto no final.</h1>
     <p style="font-size:20px;color:#D6DCEB;line-height:1.7;max-width:38em;margin-top:12px">Por trás de cada projeto daqui existe um problema real, algumas decisões difíceis e, quando deu certo, um resultado que valeu a pena medir.<br>
 
-Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota quando precisa e continua melhorando depois que vai para o mundo.</p>
+Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota quando precisa e continua melhorando depois que vai para o mundo.</p><nav class="case-index" aria-label="Ir para um case"><a href="#case-solar">Clube Coca-Cola</a><a href="#case-mm">MM</a><a href="#case-pulse">RankMyApp</a><a href="#case-bsafe">BSafe</a><a href="#case-epa">EPA</a><a href="#case-behav">Behav</a><a href="#case-mills">Mills</a><a href="#case-motrix">Motrix</a><a href="#case-bloomp">Bloomp</a><a href="#case-conquest">Conquest</a></nav>
   </div>
 </section>
 
@@ -607,7 +649,8 @@ Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota
       <h2 class="case-full-title">Clube Coca-Cola | Loyalty B2B e gamificação</h2>
       <p class="case-role">Product Owner Sênior, módulo de Loyalty (em andamento)</p>
       <p class="case-full-hook">Proposta de gamificação para melhorar a experiência do ponto de venda e a relação com o cliente.</p>
-      <div class="case-more" id="case-more-1">
+      <div class="case-stats-row"><div class="case-stat-cell"><div class="case-stat-num" style="color:#F5001D">Em andamento</div><div class="case-stat-label">projeto contínuo, em evolução</div></div></div>
+      <div class="case-more" id="case-more-1" hidden>
         <div style="background:#FEF0F1;border:1px solid #FCB8C0;border-left:4px solid #F5001D;border-radius:14px;padding:24px 28px;margin:0 0 24px">
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#F5001D;margin-bottom:10px">Desafio</div>
           <p class="case-par" style="margin-bottom:0;max-width:100%">Tornar o programa de relacionamento, dentro do app Solar Mais, mais perceptível e valioso para o ponto de venda.</p>
@@ -617,7 +660,7 @@ Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota
           <div class="case-stack"><div class="case-col-box"><div class="case-col-label">Aprendizado</div><div class="case-col-text">Começar pequeno permite aprender com clientes reais antes de investir em automação.</div></div></div>
         </div>
       </div>
-      <button type="button" class="case-toggle" aria-expanded="true" aria-controls="case-more-1" data-more="Ler case completo" data-less="Recolher"><span class="case-toggle-label">Recolher</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-more-1" data-more="Ler case completo" data-less="Recolher"><span class="case-toggle-label">Ler case completo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
     </div>
   </div>
 </section>
@@ -1049,6 +1092,16 @@ document.querySelectorAll('.case-toggle').forEach(function(btn){
     }
   });
 });
+
+function openCaseFromHash(){
+  var id=location.hash.slice(1);if(!id)return;
+  var sec=document.getElementById(id);if(!sec)return;
+  var btn=sec.querySelector('.case-toggle');
+  if(btn&&btn.getAttribute('aria-expanded')==='false')btn.click();
+  setTimeout(function(){sec.scrollIntoView({block:'start'})},60);
+}
+window.addEventListener('hashchange',openCaseFromHash);
+window.addEventListener('load',openCaseFromHash);
 </script>
 </body>
 </html>
