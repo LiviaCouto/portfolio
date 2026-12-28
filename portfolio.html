@@ -608,6 +608,45 @@ section[id]{scroll-margin-top:72px}
  .case-index a{white-space:nowrap;flex-shrink:0}
 }
 </style>
+<style id="proj">
+/* ── PRODUTOS E PROJETOS PRÓPRIOS ── */
+.proj-list{display:flex;flex-direction:column;gap:24px}
+.proj{border:1px solid #E0E0E0;border-radius:20px;overflow:hidden;background:#fff;scroll-margin-top:84px}
+.proj-hero{padding:32px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;color:var(--fg)}
+.proj-hero-main{min-width:0}
+.proj-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.proj-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-bd);color:var(--fg)}
+.proj-badge-live{background:var(--live-bg);border-color:var(--live-bd);color:var(--live)}
+.proj-title{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px;color:var(--fg)}
+.proj-tag{font-size:16px;line-height:1.55;max-width:560px;color:var(--fg2);margin-bottom:14px}
+.proj-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.proj-link{font-size:13px;font-weight:700;color:var(--fg);border-bottom:1px solid var(--btn-bd);padding-bottom:2px}
+.proj-link:hover{opacity:.8}
+.proj-stats{display:flex;border:1px solid var(--stat-bd);border-radius:14px;overflow:hidden;background:var(--stat-bg)}
+.proj-stat{padding:14px 20px;min-width:118px;max-width:170px;border-right:1px solid var(--stat-bd)}
+.proj-stat:last-child{border-right:none}
+.proj-stat-num{font-family:'DM Serif Display',serif;font-size:26px;line-height:1;margin-bottom:5px;color:var(--num)}
+.proj-stat-label{font-size:11.5px;line-height:1.4;color:var(--fg2)}
+.proj .case-toggle{background:transparent;color:var(--fg);border-color:var(--btn-bd);margin-top:2px}
+.proj .case-toggle:hover{background:var(--btn-hover);color:var(--fg)}
+.proj .case-toggle:focus-visible{outline:3px solid var(--num);outline-offset:2px}
+.proj-body{padding:32px 36px 36px;border-top:1px solid #E8E0F8}
+.proj-body.case-more{margin-top:0}
+.proj-luia{--fg:#fff;--fg2:#d4c8f0;--num:#c4b5fd;--chip-bg:rgba(196,181,253,.15);--chip-bd:rgba(196,181,253,.28);--live:#6ee7b7;--live-bg:rgba(110,231,183,.1);--live-bd:rgba(110,231,183,.28);--stat-bg:rgba(255,255,255,.06);--stat-bd:rgba(196,181,253,.25);--btn-bd:rgba(196,181,253,.55);--btn-hover:rgba(196,181,253,.16)}
+.proj-luia .proj-hero{background:linear-gradient(135deg,#0d0618 0%,#1a0a35 60%,#16083a 100%)}
+.proj-festa{--fg:#2B1B5E;--fg2:#4A3A82;--num:#4C1D95;--chip-bg:rgba(255,255,255,.5);--chip-bd:rgba(43,27,94,.18);--live:#14532d;--live-bg:rgba(255,255,255,.6);--live-bd:rgba(20,83,45,.25);--stat-bg:rgba(255,255,255,.5);--stat-bd:rgba(43,27,94,.16);--btn-bd:rgba(43,27,94,.45);--btn-hover:rgba(255,255,255,.55)}
+.proj-festa .proj-hero{background:linear-gradient(135deg,#E3D9FA 0%,#C9B8F2 100%)}
+.proj-audix{--fg:#fff;--fg2:#D6DCEB;--num:#FDDE3F;--chip-bg:rgba(255,255,255,.12);--chip-bd:rgba(255,255,255,.25);--live:#FDDE3F;--live-bg:rgba(253,222,63,.12);--live-bd:rgba(253,222,63,.35);--stat-bg:rgba(255,255,255,.06);--stat-bd:rgba(255,255,255,.2);--btn-bd:rgba(255,255,255,.5);--btn-hover:rgba(255,255,255,.14)}
+.proj-audix .proj-hero{background:linear-gradient(135deg,#092C52 0%,#0d3f73 100%)}
+@media(max-width:900px){
+ .proj-hero{grid-template-columns:1fr;gap:20px;padding:24px 22px}
+ .proj-stats{width:100%}
+ .proj-stat{flex:1;min-width:0;max-width:none;padding:12px 10px}
+ .proj-stat-num{font-size:20px}
+ .proj-stat-label{font-size:10.5px}
+ .proj-body{padding:24px 20px 28px}
+}
+</style>
 </head>
 <body>
 
@@ -630,7 +669,7 @@ section[id]{scroll-margin-top:72px}
     <h1>Cada projeto aqui tem um problema real por trás, uma decisão difícil no meio e um resultado concreto no final.</h1>
     <p style="font-size:20px;color:#D6DCEB;line-height:1.7;max-width:38em;margin-top:12px">Por trás de cada projeto daqui existe um problema real, algumas decisões difíceis e, quando deu certo, um resultado que valeu a pena medir.<br>
 
-Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota quando precisa e continua melhorando depois que vai para o mundo.</p><div class="case-index" role="navigation" aria-label="Ir para um case"><a href="#case-solar">Clube Coca-Cola</a><a href="#case-mm">MM</a><a href="#case-pulse">RankMyApp</a><a href="#case-bsafe">BSafe</a><a href="#case-epa">EPA</a><a href="#case-behav">Behav</a><a href="#case-mills">Mills</a><a href="#case-motrix">Motrix</a><a href="#case-bloomp">Bloomp</a><a href="#case-conquest">Conquest</a></div>
+Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota quando precisa e continua melhorando depois que vai para o mundo.</p><div class="case-index" role="navigation" aria-label="Ir para um case"><a href="#case-solar">Clube Coca-Cola</a><a href="#case-mm">MM</a><a href="#case-pulse">RankMyApp</a><a href="#case-bsafe">BSafe</a><a href="#case-epa">EPA</a><a href="#case-behav">Behav</a><a href="#case-mills">Mills</a><a href="#case-motrix">Motrix</a><a href="#case-bloomp">Bloomp</a><a href="#case-conquest">Conquest</a><a href="#labs">Projetos próprios</a></div>
   </div>
 </section>
 
@@ -946,49 +985,27 @@ Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota
 <section class="section-white" id="labs">
   <div class="labs-inner reveal">
     <div class="eyebrow" style="color:#5E5E5E">Labs &amp; Experimentos</div>
-    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:#092C52;margin-bottom:8px">Produto próprio</h2>
-    <p style="font-size:17px;color:#5E5E5E;margin-bottom:40px;max-width:600px">Produtos que concebo, desenho e construo inteiramente — onde sou PM, designer e desenvolvedora ao mesmo tempo. Aqui não tem cliente: tem causa.</p>
+    <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:#092C52;margin-bottom:8px">Produtos e projetos próprios</h2>
+    <p style="font-size:17px;color:#5E5E5E;margin-bottom:32px;max-width:640px">Produtos que concebo, desenho e construo inteiramente, onde sou PM, designer e desenvolvedora ao mesmo tempo. Aqui não tem cliente: tem causa.</p>
+    <div class="proj-list">
+<article class="proj proj-festa" id="proj-festa">
+  <div class="proj-hero"><div class="proj-hero-main"><div class="proj-badges"><span class="proj-badge">Produto próprio</span><span class="proj-badge proj-badge-live">Em andamento</span></div><h3 class="proj-title">Festa de 15 anos: app de gestão e site do convite</h3><p class="proj-tag">Um app para organizar a festa e um site de convite com confirmação de presença, ligados ao mesmo banco de dados.</p><div class="proj-links"><a href="https://lullydebut.vercel.app/convite" target="_blank" rel="noopener" class="proj-link">Site do convite →</a><a href="https://festa-luisa.vercel.app" target="_blank" rel="noopener" class="proj-link">App de gestão →</a></div><button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-more-festa" data-more="Ler mais" data-less="Recolher"><span class="case-toggle-label">Ler mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-num">2</div><div class="proj-stat-label">produtos: app de gestão e site público do convite</div></div><div class="proj-stat"><div class="proj-stat-num">4</div><div class="proj-stat-label">papéis de acesso, de administrador a visualizador</div></div><div class="proj-stat"><div class="proj-stat-num">20+</div><div class="proj-stat-label">etapas de banco de dados versionadas</div></div></div></div>
+  <div class="case-more proj-body" id="case-more-festa" hidden>
+    <div style="background:#FAF8FF;border:1px solid #E8E0F8;border-left:4px solid #7c5bc4;border-radius:14px;padding:22px 26px;margin:0 0 24px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#7c5bc4;margin-bottom:8px">Desafio</div><p class="case-par" style="margin-bottom:0;max-width:100%">Organizar uma festa com muitas frentes (convidados, presentes, gastos, fornecedores e tarefas) e dar aos convidados um convite bonito, com confirmação de presença, sem depender de planilhas soltas nem de formulários separados.</p></div>
+    <div class="luia-modules-grid"><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="luia-module-name">Contagem regressiva</div><div class="luia-module-desc">Dias, horas e minutos até a festa, na abertura do app.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="luia-module-name">Convidados</div><div class="luia-module-desc">Lista completa, com limite total de convidados e contagem automática, acompanhantes incluídos.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div><div class="luia-module-name">Financeiro</div><div class="luia-module-desc">Compromissos, valores pagos e a pagar, com permissão própria de edição.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><div class="luia-module-name">Presentes e lembrancinhas</div><div class="luia-module-desc">Lista de presentes com cotas e Pix, e o controle do que já foi escolhido.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="luia-module-name">Confirmação de presença</div><div class="luia-module-desc">Resposta no site do convite, com prazo e aviso por e-mail, e respostas e recados reunidos no app.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="luia-module-name">Papéis e permissões</div><div class="luia-module-desc">Administrador, editor financeiro, editor geral e visualizador, com regras de segurança no banco (RLS).</div></div></div>
+    <div class="case-col-box" style="margin-bottom:24px"><div class="case-col-label">O que fiz</div><ul class="case-list" style="--dot:#7c5bc4"><li>Definição do escopo e dos papéis de acesso</li><li>Modelagem do banco e das regras de permissão</li><li>Design e desenvolvimento do app e do site, com o celular em primeiro lugar e tema claro e escuro</li><li>Integração entre a confirmação de presença do convite e a gestão no app</li></ul></div>
+    <div class="luia-tags-row"><span class="luia-tag">HTML, CSS e JavaScript</span><span class="luia-tag">Vite</span><span class="luia-tag">Supabase</span><span class="luia-tag">Vercel</span><span class="luia-tag">Row Level Security</span><span class="luia-tag">Mobile first</span></div>
+  </div>
+</article>
 
-    <!-- LUIA CARD: styled for the new portfolio -->
-    <div class="luia-card-new">
-      <div class="luia-card-header">
-        <div class="luia-card-eyebrow">
-          <span class="luia-badge">Produto Próprio</span>
-          <span class="luia-badge luia-badge-live">● Em produção</span>
-        </div>
-        <div class="luia-title-row">
-          <h3 class="luia-main-title">Luia</h3>
-          <a href="https://luia.vercel.app/" target="_blank" class="luia-site-link">luia.vercel.app →</a>
-        </div>
-        <p class="luia-tagline">Plataforma de estudos com IA criada para a preparação da minha filha para o IFPE 2027.</p>
-      </div>
-
-      <div class="luia-card-body">
-        <div class="luia-desc">
-          <p>O que começou como um projeto pessoal hoje é um sistema completo rodando em produção, todos os dias. Gamificação, geração de questões por IA, spaced repetition e analytics de desempenho — construído com Supabase, integração com API de IA e arquitetura que já está sendo preparada para escalar para múltiplos estudantes.</p>
-          <p style="margin-top:12px">É onde eu testo tudo que defendo em produto: discovery com usuário real, iteração rápida, dados para decisão e entrega contínua.</p>
-        </div>
-
-        <div class="luia-metrics-row">
-          <div class="luia-metric">
-            <div class="luia-metric-num">85%</div>
-            <div class="luia-metric-label">taxa de acertos</div>
-          </div>
-          <div class="luia-metric">
-            <div class="luia-metric-num">34+</div>
-            <div class="luia-metric-label">questões registradas</div>
-          </div>
-          <div class="luia-metric">
-            <div class="luia-metric-num">120+</div>
-            <div class="luia-metric-label">minutos estudados</div>
-          </div>
-          <div class="luia-metric">
-            <div class="luia-metric-num">4</div>
-            <div class="luia-metric-label">revisões espaçadas automáticas</div>
-          </div>
-        </div>
-
-        <div class="luia-modules-grid">
+<article class="proj proj-luia" id="proj-luia">
+  <div class="proj-hero"><div class="proj-hero-main"><div class="proj-badges"><span class="proj-badge">Produto próprio</span><span class="proj-badge proj-badge-live">● Em produção</span></div><h3 class="proj-title">Luia</h3><p class="proj-tag">Plataforma de estudos com IA criada para a preparação da minha filha para o IFPE 2027.</p><div class="proj-links"><a href="https://luia.vercel.app/" target="_blank" rel="noopener" class="proj-link">luia.vercel.app →</a></div><button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-more-luia" data-more="Ler mais" data-less="Recolher"><span class="case-toggle-label">Ler mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-num">85%</div><div class="proj-stat-label">taxa de acertos</div></div><div class="proj-stat"><div class="proj-stat-num">34+</div><div class="proj-stat-label">questões registradas</div></div><div class="proj-stat"><div class="proj-stat-num">120+</div><div class="proj-stat-label">minutos estudados</div></div><div class="proj-stat"><div class="proj-stat-num">4</div><div class="proj-stat-label">revisões espaçadas automáticas</div></div></div></div>
+  <div class="case-more proj-body" id="case-more-luia" hidden>
+    <div class="luia-desc">
+      <p>O que começou como um projeto pessoal hoje é um sistema completo rodando em produção, todos os dias. Gamificação, geração de questões por IA, spaced repetition e analytics de desempenho, construído com Supabase, integração com API de IA e arquitetura que já está sendo preparada para escalar para múltiplos estudantes.</p>
+      <p style="margin-top:12px">É onde eu testo tudo que defendo em produto: discovery com usuário real, iteração rápida, dados para decisão e entrega contínua.</p>
+    </div>
+    <div class="luia-modules-grid">
           <div class="luia-module-card">
             <div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg></div>
             <div class="luia-module-name">Gamificação</div>
@@ -1020,8 +1037,7 @@ Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota
             <div class="luia-module-desc">Backend escalável e seguro, sincronizado em tempo real entre dispositivos.</div>
           </div>
         </div>
-
-        <div class="luia-tags-row">
+    <div class="luia-tags-row">
           <span class="luia-tag">EdTech</span>
           <span class="luia-tag">Gamificação</span>
           <span class="luia-tag">Supabase</span>
@@ -1029,9 +1045,19 @@ Não acredito em produto perfeito. Acredito em produto que aprende, muda de rota
           <span class="luia-tag">Spaced Repetition</span>
           <span class="luia-tag">0→1</span>
         </div>
-      </div>
-    </div>
+  </div>
+</article>
 
+<article class="proj proj-audix" id="proj-audix">
+  <div class="proj-hero"><div class="proj-hero-main"><div class="proj-badges"><span class="proj-badge">Produto próprio</span><span class="proj-badge">Uso pessoal</span></div><h3 class="proj-title">Audix</h3><p class="proj-tag">Transcritor de áudio e vídeo, criado para substituir uma assinatura de US$ 20 por mês.</p><button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-more-audix" data-more="Ler mais" data-less="Recolher"><span class="case-toggle-label">Ler mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-num">US$ 0</div><div class="proj-stat-label">de mensalidade, com os planos gratuitos da Groq e do Render</div></div><div class="proj-stat"><div class="proj-stat-num">~8 h</div><div class="proj-stat-label">de áudio por dia no plano gratuito da Groq</div></div><div class="proj-stat"><div class="proj-stat-num">7</div><div class="proj-stat-label">formatos de áudio e vídeo aceitos</div></div></div></div>
+  <div class="case-more proj-body" id="case-more-audix" hidden>
+    <div style="background:#FAF8FF;border:1px solid #E8E0F8;border-left:4px solid #092C52;border-radius:14px;padding:22px 26px;margin:0 0 24px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#092C52;margin-bottom:8px">Problema</div><p class="case-par" style="margin-bottom:0;max-width:100%">A necessidade real era transcrever reuniões de trabalho todos os dias, sem limite prático, com autonomia e sem depender de um serviço de terceiros que guarda os arquivos.</p></div>
+    <div class="luia-modules-grid"><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><div class="luia-module-name">Arrastar e transcrever</div><div class="luia-module-desc">MP3, MP4, M4A, WAV, MOV, WEBM e OGG, com barra de progresso durante o envio e a transcrição.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></div><div class="luia-module-name">Compressão automática</div><div class="luia-module-desc">Vídeos e áudios acima de 25 MB são otimizados com ffmpeg antes do envio, para caber no limite da API.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="luia-module-name">Texto editável</div><div class="luia-module-desc">Resultado em caixa editável, com copiar tudo, baixar em .txt e histórico das últimas 10 transcrições.</div></div><div class="luia-module-card"><div class="luia-module-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="luia-module-name">Privacidade e acesso</div><div class="luia-module-desc">O arquivo enviado nunca é gravado em disco, só o texto final. Na nuvem, o acesso é protegido por senha.</div></div></div>
+    <div class="case-col-box" style="margin-bottom:24px"><div class="case-col-label">O que fiz</div><ul class="case-list" style="--dot:#092C52"><li>Escrita do PRD, com problema, escopo, não-objetivos e requisitos</li><li>Desenho para rodar do mesmo jeito no computador e na nuvem</li><li>Desenvolvimento e publicação, incluindo a correção de falhas com arquivos grandes, com a transcrição passando a rodar em segundo plano</li></ul></div>
+    <div class="luia-tags-row"><span class="luia-tag">Python</span><span class="luia-tag">Groq · Whisper Large V3 Turbo</span><span class="luia-tag">ffmpeg</span><span class="luia-tag">Docker</span><span class="luia-tag">Render</span></div>
+  </div>
+</article>
+    </div>
   </div>
 </section>
 
@@ -1087,7 +1113,7 @@ document.querySelectorAll('.case-toggle').forEach(function(btn){
     btn.setAttribute('aria-expanded',String(!open));
     btn.querySelector('.case-toggle-label').textContent=open?btn.dataset.more:btn.dataset.less;
     if(open){
-      var host=btn.closest('.subcase-item')||btn.closest('.case-full');
+      var host=btn.closest('.subcase-item')||btn.closest('.case-full')||btn.closest('.proj');
       if(host&&host.getBoundingClientRect().top<0) host.scrollIntoView({block:'start',behavior:'smooth'});
     }
   });
@@ -1096,7 +1122,7 @@ document.querySelectorAll('.case-toggle').forEach(function(btn){
 function openCaseFromHash(){
   var id=location.hash.slice(1);if(!id)return;
   var sec=document.getElementById(id);if(!sec)return;
-  var btn=sec.querySelector('.case-toggle');
+  var btn=sec.matches('section')?sec.querySelector(':scope > .case-full .case-toggle'):sec.querySelector('.case-toggle');
   if(btn&&btn.getAttribute('aria-expanded')==='false')btn.click();
   setTimeout(function(){sec.scrollIntoView({block:'start'})},60);
 }
