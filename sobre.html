@@ -359,6 +359,25 @@ footer{
 .rec-author-name{font-size:15px;font-weight:700;color:#092C52}
 .rec-author-role{font-size:13px;color:#5E5E5E;margin-top:2px}
 
+/* recomendações: cartões lado a lado */
+.rec-cards-stack{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.rec-card{margin-bottom:0!important;margin-top:0!important;display:flex;flex-direction:column}
+.rec-body{flex:1}
+.rec-footer{display:flex;flex-direction:column;gap:18px}
+.rec-toggle{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  font-family:inherit;font-size:14px;font-weight:600;color:#003A79;
+  background:transparent;border:1px solid #003A79;border-radius:9px;
+  padding:10px 18px;cursor:pointer;margin-bottom:20px;
+  transition:background .2s,color .2s;
+}
+.rec-toggle:hover{background:#003A79;color:#fff}
+.rec-toggle:focus-visible{outline:3px solid #FDDE3F;outline-offset:2px}
+.rec-toggle svg{transition:transform .25s}
+.rec-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rec-card .rec-text{margin-bottom:20px}
+@media(max-width:768px){.rec-cards-stack{grid-template-columns:1fr}.rec-card{padding:24px}}
+
 /* habilidades */
 .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:600px){.skills-grid{grid-template-columns:1fr}}
@@ -424,15 +443,9 @@ footer{
 <section class="section-white">
   <div class="section-inner-narrow reveal">
     <div class="eyebrow">Quem eu sou</div>
-    <p class="sobre-title">Produto, para mim, começa antes da solução. Começa entendendo o contexto, ouvindo as pessoas envolvidas e tentando descobrir qual problema realmente merece ser resolvido.</p>
-    <p style="font-size:17px;color:#5E5E5E;line-height:1.75;margin-top:20px">Gosto de estar perto das pessoas e entender como as coisas realmente acontecem. Conversar, perguntar, acompanhar processos e olhar além do que aparece em uma apresentação ou em um backlog. Acho difícil tomar boas decisões sem contexto — e contexto quase sempre está nas pessoas.
-
-Trabalho bem em cenários em que ainda há perguntas demais e respostas de menos. Quando faltam processos, alinhamento ou uma direção clara, costumo começar pelo básico: ouvir, organizar as informações, conectar diferentes perspectivas e ajudar o time a entender por onde seguir.</p>
-    <p style="font-size:17px;color:#5E5E5E;line-height:1.75;margin-top:16px">Antes de migrar para Tecnologia, passei mais de uma década em sala de aula. Foi ali que desenvolvi boa parte do que hoje levo para Produto: escuta, comunicação, empatia e a capacidade de traduzir assuntos complexos em algo que diferentes pessoas consigam entender e discutir juntas.</p>
-     <p style="font-size:17px;color:#5E5E5E;line-height:1.75;margin-top:16px">Hoje trabalho na construção de produtos digitais e com Inteligência Artificial, conduzindo descobertas e acompanhando produtos desde as primeiras perguntas até o momento em que começam a ganhar forma. Meu trabalho costuma acontecer justamente na interseção entre negócio, tecnologia e pessoas.
-
-No fim, talvez seja isso que eu mais goste de fazer: pegar um monte de coisas que ainda não fazem muito sentido juntas e ajudar a encontrar uma direção.</p>
-  </div>
+    <p class="sobre-title">Produto, para mim, começa antes da solução: entender o contexto, ouvir as pessoas e descobrir qual problema merece ser resolvido.</p>
+    <p style="font-size:17px;color:#5E5E5E;line-height:1.75;margin-top:20px">Trabalho bem quando há perguntas demais e respostas de menos. Ouço, organizo as informações, conecto perspectivas e ajudo o time a entender por onde seguir.</p>
+    <p style="font-size:17px;color:#5E5E5E;line-height:1.75;margin-top:16px">Antes da Tecnologia, passei mais de uma década em sala de aula. De lá trago escuta, empatia e a capacidade de traduzir o complexo. Hoje levo isso para produtos digitais e de IA, entre negócio, tecnologia e pessoas.</p>
   </div>
 </section>
 
@@ -443,28 +456,45 @@ No fim, talvez seja isso que eu mais goste de fazer: pegar um monte de coisas qu
     <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:32px;color:#092C52;margin-bottom:32px">Como é trabalhar comigo</h2>
 
     <div class="rec-cards-stack">
-    <div class="rec-card">
-      <p class="rec-text">Recomendo a Lívia sem ressalvas e com louvor! Tive a felicidade de trabalhar com ela por alguns anos e o que, a princípio, era a promessa de uma profissional em transição de carreira logo se confirmou. Como PM, atuou em um contexto que exigia entendimento de cenário, escuta ativa e, principalmente, tomada de decisões baseada em dados para demonstrarmos valor. Tudo isso foi feito com maestria: manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças. A "entrega de valor" acontecia de forma consistente, o que nos permitiu avançar em passos largos. Além da capacidade analítica, a Lívia sempre se destacou pela forma como comunicava as decisões, prioridades e aprendizados com diferentes times. Sua habilidade de traduzir informações complexas em mensagens claras contribuiu para o alinhamento e para a disseminação de uma cultura orientada por dados. Tenho certeza de que continuará gerando impacto positivo por onde passar.</p>
-      <div class="rec-author">
-        <div class="rec-author-icon">JF</div>
-        <div>
-          <div class="rec-author-name">Jefferson Armando Bastos de Freitas</div>
-          <div class="rec-author-role">Head de Produtos · RankMyApp SA</div>
+      <article class="rec-card" id="rec-jf">
+        <div class="rec-body">
+          <p class="rec-text rec-excerpt" id="rec-jf-excerpt">Recomendo a Lívia sem ressalvas e com louvor! [...] manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças.</p>
+          <p class="rec-text rec-full" id="rec-jf-full" hidden>Recomendo a Lívia sem ressalvas e com louvor! Tive a felicidade de trabalhar com ela por alguns anos e o que, a princípio, era a promessa de uma profissional em transição de carreira logo se confirmou. Como PM, atuou em um contexto que exigia entendimento de cenário, escuta ativa e, principalmente, tomada de decisões baseada em dados para demonstrarmos valor. Tudo isso foi feito com maestria: manteve um roadmap alinhado às prioridades do negócio, sem perder a capacidade de se adaptar rapidamente às mudanças. A "entrega de valor" acontecia de forma consistente, o que nos permitiu avançar em passos largos. Além da capacidade analítica, a Lívia sempre se destacou pela forma como comunicava as decisões, prioridades e aprendizados com diferentes times. Sua habilidade de traduzir informações complexas em mensagens claras contribuiu para o alinhamento e para a disseminação de uma cultura orientada por dados. Tenho certeza de que continuará gerando impacto positivo por onde passar.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="rec-card" style="margin-top:20px">
-      <p class="rec-text">Conheço a Lívia do Couto Silva por meio da sua atuação como Product Owner em projetos da Listra Digital, onde tenho acompanhado de perto seu trabalho. Trata-se de uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio — uma combinação que se reflete na forma como conduz iniciativas de segmentos bastante distintos, traduzindo objetivos estratégicos em entregas concretas e bem estruturadas. Entre suas qualificações, destaco a clareza com que estrutura e comunica demandas: a Lívia escreve histórias de produto precisas e bem narradas, o que evidencia tanto sua capacidade analítica quanto seu cuidado com a comunicação. Ela vem se aprofundando de forma consistente em Inteligência Artificial e na aplicação de dados à tomada de decisão, incorporando esse conhecimento à sua prática profissional de maneira natural e crítica. Considero Lívia do Couto Silva uma candidata altamente qualificada — seu perfil reúne pensamento estruturado, domínio de produtos digitais, familiaridade com dados e uma genuína vocação para integrar tecnologia, comunicação e estratégia.</p>
-      <div class="rec-author">
-        <div class="rec-author-icon">MC</div>
-        <div>
-          <div class="rec-author-name">Mariana Chebly Prata Lima</div>
-          <div class="rec-author-role">Fundadora & CEO · Listra Digital</div>
+        <div class="rec-footer">
+          <div class="rec-author">
+            <div class="rec-author-icon">JF</div>
+            <div>
+              <div class="rec-author-name">Jefferson Armando Bastos de Freitas</div>
+              <div class="rec-author-role">Head de Produtos · RankMyApp SA</div>
+            </div>
+          </div>
+          <button type="button" class="rec-toggle" aria-expanded="false" aria-controls="rec-jf-full" data-more="Ler completa" data-less="Recolher">
+            <span class="rec-toggle-label">Ler completa</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
         </div>
-      </div>
+      </article>
+      <article class="rec-card" id="rec-mc">
+        <div class="rec-body">
+          <p class="rec-text rec-excerpt" id="rec-mc-excerpt">[...] uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio [...]</p>
+          <p class="rec-text rec-full" id="rec-mc-full" hidden>Conheço a Lívia do Couto Silva por meio da sua atuação como Product Owner em projetos da Listra Digital, onde tenho acompanhado de perto seu trabalho. Trata-se de uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio — uma combinação que se reflete na forma como conduz iniciativas de segmentos bastante distintos, traduzindo objetivos estratégicos em entregas concretas e bem estruturadas. Entre suas qualificações, destaco a clareza com que estrutura e comunica demandas: a Lívia escreve histórias de produto precisas e bem narradas, o que evidencia tanto sua capacidade analítica quanto seu cuidado com a comunicação. Ela vem se aprofundando de forma consistente em Inteligência Artificial e na aplicação de dados à tomada de decisão, incorporando esse conhecimento à sua prática profissional de maneira natural e crítica. Considero Lívia do Couto Silva uma candidata altamente qualificada — seu perfil reúne pensamento estruturado, domínio de produtos digitais, familiaridade com dados e uma genuína vocação para integrar tecnologia, comunicação e estratégia.</p>
+        </div>
+        <div class="rec-footer">
+          <div class="rec-author">
+            <div class="rec-author-icon">MC</div>
+            <div>
+              <div class="rec-author-name">Mariana Chebly Prata Lima</div>
+              <div class="rec-author-role">Fundadora & CEO · Listra Digital</div>
+            </div>
+          </div>
+          <button type="button" class="rec-toggle" aria-expanded="false" aria-controls="rec-mc-full" data-more="Ler completa" data-less="Recolher">
+            <span class="rec-toggle-label">Ler completa</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </article>
     </div>
-
   </div>
 </section>
 
@@ -634,6 +664,20 @@ No fim, talvez seja isso que eu mais goste de fazer: pegar um monte de coisas qu
   }else{els.forEach(function(el){el.classList.add('in-view');});}
 })();
 
+</script>
+<script>
+document.querySelectorAll('.rec-toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var card=btn.closest('.rec-card');
+    var full=card.querySelector('.rec-full');
+    var exc=card.querySelector('.rec-excerpt');
+    var open=btn.getAttribute('aria-expanded')==='true';
+    full.hidden=open;
+    exc.hidden=!open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.querySelector('.rec-toggle-label').textContent=open?btn.dataset.more:btn.dataset.less;
+  });
+});
 </script>
 </body>
 </html>
