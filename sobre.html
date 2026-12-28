@@ -535,6 +535,25 @@ footer{
 .edu-toggle svg{transition:transform .25s}
 .edu-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 </style>
+<style id="nav-brand-v2">
+/* marca do menu: folhinha + nome (completo no desktop, curto no celular) */
+nav .nav-brand{display:flex;align-items:center;gap:9px;font-size:inherit!important}
+nav .nav-brand-dot{display:none!important}
+.nb-name{font-family:'DM Serif Display',serif;font-size:21px;font-weight:400;color:var(--ink);white-space:nowrap;line-height:1}
+.nb-short{display:none}
+.nb-leaf{flex-shrink:0}
+/* texto dos links centralizado na mesma linha do nome (o sublinhado fica por fora) */
+.nav-links a{padding-top:8px!important}
+@media(max-width:640px){
+  nav{padding:0 16px!important}
+  .nav-links{gap:14px!important}
+  .nav-links a{font-size:14px}
+  .nb-full{display:none}.nb-short{display:inline}
+  .nb-name{font-size:19px}
+  .nb-leaf{width:21px;height:21px}
+  nav .nav-brand{gap:7px}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -543,10 +562,7 @@ footer{
 
 
 <nav>
-  <div class="nav-brand">
-    <div class="nav-brand-dot"></div>
-    Lívia Couto
-  </div>
+  <div class="nav-brand"><svg class="nb-leaf" width="24" height="24" viewBox="0 0 24 24" fill="rgba(180,83,47,.14)" stroke="#B4532F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><span class="nb-name"><span class="nb-full">Lívia do Couto Silva</span><span class="nb-short">Lívia Couto</span></span></div>
   <div class="nav-links">
     <a href="index.html" >Home</a>
     <a href="sobre.html" class="active">Sobre</a>
@@ -602,7 +618,7 @@ footer{
       </article>
       <article class="rec-card" id="rec-mc">
         <div class="rec-body">
-          <p class="rec-text rec-excerpt" id="rec-mc-excerpt">[...] uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio [...]</p>
+          <p class="rec-text rec-excerpt" id="rec-mc-excerpt">[...] Trata-se de uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio — uma combinação que se reflete na forma como conduz iniciativas de segmentos bastante distintos, traduzindo objetivos estratégicos em entregas concretas e bem estruturadas. [...]</p>
           <p class="rec-text rec-full" id="rec-mc-full" hidden>Conheço a Lívia do Couto Silva por meio da sua atuação como Product Owner em projetos da Listra Digital, onde tenho acompanhado de perto seu trabalho. Trata-se de uma profissional excepcionalmente organizada, com forte domínio de gestão de produto e visão de negócio — uma combinação que se reflete na forma como conduz iniciativas de segmentos bastante distintos, traduzindo objetivos estratégicos em entregas concretas e bem estruturadas. Entre suas qualificações, destaco a clareza com que estrutura e comunica demandas: a Lívia escreve histórias de produto precisas e bem narradas, o que evidencia tanto sua capacidade analítica quanto seu cuidado com a comunicação. Ela vem se aprofundando de forma consistente em Inteligência Artificial e na aplicação de dados à tomada de decisão, incorporando esse conhecimento à sua prática profissional de maneira natural e crítica. Considero Lívia do Couto Silva uma candidata altamente qualificada — seu perfil reúne pensamento estruturado, domínio de produtos digitais, familiaridade com dados e uma genuína vocação para integrar tecnologia, comunicação e estratégia.</p>
         </div>
         <div class="rec-footer">
