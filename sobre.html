@@ -332,6 +332,10 @@ footer{
 .tl-company{font-size:15px;color:#5E5E5E;margin-bottom:6px}
 .tl-desc{font-size:14px;color:#7A7A7A;line-height:1.65}
 
+/* linha do tempo: 2 colunas no desktop, 1 no celular */
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.tl-grid{grid-template-columns:1fr;gap:0}}
+
 /* recomendações */
 .rec-card{
   background:#fff;border:1px solid #E0E0E0;border-radius:16px;
@@ -542,7 +546,7 @@ footer{
   <div class="section-inner reveal">
     <div class="eyebrow" style="color:#5E5E5E">Trajetória</div>
     <h2 style="font-family:'DM Serif Display',serif;font-weight:700;font-size:32px;color:#092C52;margin-bottom:40px">Linha do tempo profissional</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+    <div class="tl-grid">
       <div class="timeline">
         <div class="tl-item">
           <div class="tl-dot current"></div>
@@ -555,8 +559,8 @@ footer{
           <div class="tl-dot current"></div>
           <div class="tl-period">Jun 2024 — atual</div>
           <div class="tl-role">Senior Product Manager</div>
-          <div class="tl-company">Listra Digital · Recife, PE</div>
-          <div class="tl-desc">Lidero o Listra Labs, célula de inovação voltada à transformação de hipóteses em MVPs validados em até 2 sprints. Atuo da descoberta à construção de produtos AI-first, combinando discovery enxuto, experimentação e IA.</div>
+          <div class="tl-company">Listra Digital · Prestadora de serviços (PJ), sob demanda · Recife, PE</div>
+          <div class="tl-desc">Lidero o Listra Labs, célula de inovação voltada à transformação de hipóteses em MVPs validados em até 2 sprints. Atuo da descoberta à construção de produtos AI-first, combinando discovery enxuto, experimentação e IA. Atuo como prestadora de serviços, sob demanda, em projetos pontuais, dentro do meu horário, na modalidade PJ.</div>
         </div>
         <div class="tl-item">
           <div class="tl-dot"></div>
