@@ -367,8 +367,17 @@ footer{
   gap:48px;margin-bottom:40px;
 }
 @media(max-width:700px){
-  .footer-inner{grid-template-columns:1fr;gap:28px}
-  footer{padding:40px 24px 24px}
+  /* rodapé compacto no celular: Navegação e Contato lado a lado */
+  .footer-inner{grid-template-columns:1fr 1fr;gap:22px 20px;margin-bottom:22px}
+  .footer-inner>div:first-child{grid-column:1/-1}
+  footer{padding:32px 24px 76px} /* espaço para o botão flutuante não cobrir o texto */
+  footer .footer-brand{font-size:20px;margin-bottom:8px}
+  footer .footer-desc{max-width:none;font-size:13.5px;line-height:1.6}
+  footer .footer-col-label{margin-bottom:6px}
+  footer .footer-links{gap:0}
+  footer .footer-links a{display:block;padding:6px 0;line-height:1.3}
+  footer .footer-bottom{flex-direction:column;gap:6px;padding-top:16px}
+  footer .footer-bottom>.footer-copy:nth-child(2){display:none}
 }
 .footer-brand{
   font-family:'DM Serif Display',serif;
@@ -390,7 +399,7 @@ footer{
   flex-wrap:wrap;gap:12px;
   max-width:1200px;margin:0 auto;
 }
-.footer-copy{font-size:12px;color:rgba(255,255,255,.35)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.6)}
 
 /* ── SCROLL REVEAL ── */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
