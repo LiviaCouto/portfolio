@@ -226,7 +226,9 @@ nav{
 
 /* carrossel contínuo (marquee) dos cases */
 #cases-marquee{margin-top:0}
-.section-gray .cases-header{margin-bottom:0}
+.section-gray .cases-header{margin-bottom:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.section-gray .cases-header h2{text-align:center}
+.section-gray .cases-link{font-size:13.5px}
 .cases-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%)}
 .cases-marquee::-webkit-scrollbar{display:none}
 .cases-marquee:focus-visible{outline:3px solid #FDDE3F;outline-offset:-3px}
@@ -431,7 +433,7 @@ footer{
 
 <!-- CASES — fundo cinza -->
 <section class="section-gray">
-  <div class="section-inner reveal" style="padding-bottom:8px">
+  <div class="section-inner reveal" style="padding-bottom:16px">
     <div class="cases-header">
       <h2>Alguns trabalhos</h2>
       <a href="portfolio.html" class="cases-link">Ver portfólio completo →</a>
